@@ -1,0 +1,13 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/postgresql.cnpg.io/clusterimagecatalog_v1.json
+# The one place the PostgreSQL image of every cluster is pinned (both clusters here use major 18). A cluster picks it
+# with `imageCatalogRef`; an extension a cluster needs (vchord) is declared in that cluster, not here, so the
+# catalog carries only the base images. A new image digest restarts every database, so Renovate offers it weekly.
+apiVersion: postgresql.cnpg.io/v1
+kind: ClusterImageCatalog
+metadata:
+  name: postgresql
+spec:
+  images:
+    - major: 18
+      image: ghcr.io/cloudnative-pg/postgresql:18.7-standard-bookworm@sha256:16127a86b16cfb45269aec7c1be34e4d29d347ef505745941aabb2767879b25a

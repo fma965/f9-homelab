@@ -13,6 +13,19 @@
   // as pending for ever and, with internalChecksFilter=strict, never opens its branch. Releases that do have a
   // timestamp still wait out minimumReleaseAge.
   minimumReleaseAgeBehaviour: "timestamp-optional",
+  customManagers: [
+    {
+      // CloudNativePG extension images (vchord) are named in a Cluster's `extensions[].image.reference`, which no
+      // built-in manager reads.
+      description: "Process CNPG extension image references",
+      customType: "regex",
+      managerFilePatterns: ["/\\.ya?ml$/"],
+      matchStrings: [
+        "reference:\\s+(?<depName>[^@\\s]+):(?<currentValue>[^@\\s/]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?",
+      ],
+      datasourceTemplate: "docker",
+    },
+  ],
   lockFileMaintenance: {
     enabled: true,
     schedule: ["before 3am on the first day of the month"],
@@ -148,6 +161,13 @@
       ],
       matchUpdateTypes: ["major"],
       enabled: false,
+    },
+    {
+      description: "Postgres image rebuilds restart every database, so offer them weekly",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["ghcr.io/cloudnative-pg/postgresql"],
+      matchUpdateTypes: ["digest"],
+      schedule: ["before 6am on Monday"],
     },
     // Grouping rules
     {
