@@ -26,7 +26,7 @@ spec:
             image:
               repository: mirror.gcr.io/nodered/node-red
               # renovate: datasource=docker depName=docker.io/nodered/node-red
-              tag: 5.0.9@sha256:2ccd38b4066648bd5e17430c50a2f8102c566a82fd4f2fc5c342e61664d6896f
+              tag: 5.0.10@sha256:3622786c15b6f57f61bf1d0ece59d06a18b742c5c8955f588d189b6bee8dc97d
             env:
               TZ: "Europe/London"
               NODE_RED_ENABLE_SAFE_MODE: "false"
