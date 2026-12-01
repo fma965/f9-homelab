@@ -9,6 +9,10 @@
   // The Protect Main ruleset does not require up-to-date branches, and the default `auto` would rebase every
   // open pull request, rerunning CI, each time main moves. Rebase only when a branch conflicts.
   rebaseWhen: "conflicted",
+  // Many container and chart registries publish no release timestamp. By default Renovate holds such a release
+  // as pending for ever and, with internalChecksFilter=strict, never opens its branch. Releases that do have a
+  // timestamp still wait out minimumReleaseAge.
+  minimumReleaseAgeBehaviour: "timestamp-optional",
   lockFileMaintenance: {
     enabled: true,
     schedule: ["before 3am on the first day of the month"],
