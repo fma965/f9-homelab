@@ -19,6 +19,8 @@ spec:
           egress.cilium.io/kube-apiserver: "true"
         replicas: 1
       readOnlyRootFileSystem: true
+      # Roll out through a pod-template annotation, not a STAKATER_* environment variable in the containers
+      reloadStrategy: annotations
       podMonitor:
         enabled: true
         namespace: "{{ .Release.Namespace }}"
