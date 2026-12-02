@@ -23,3 +23,13 @@ spec:
       kind: CephCluster
       expr: |-
         status.ceph.health in ['HEALTH_OK']
+  silences:
+    # Hold one silence for every alert except Watchdog and tuppr's own while a Talos upgrade runs. Alertmanager
+    # anchors regexes; the names are the rules tuppr ships (the Prometheus rule groups carry no alertgroup label).
+    - matchers:
+        - name: alertname
+          value: Watchdog
+          matchType: "!="
+        - name: alertname
+          value: (TalosUpgrade.*|KubernetesUpgrade.*|TupprUpgrade.*|TupprOperatorAbsent|UpgradeJobRunningTooLong)
+          matchType: "!~"
