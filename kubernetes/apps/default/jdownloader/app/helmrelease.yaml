@@ -61,7 +61,9 @@ spec:
                 cpu: 100m
                 memory: 768Mi
               limits:
-                memory: 2Gi
+                # Writes to the NFS share sit in page cache until the NAS acknowledges them,
+                # counted against this limit (1.3GiB in writeback at the 2Gi OOM kill).
+                memory: 4Gi
     defaultPodOptions:
       automountServiceAccountToken: false
       enableServiceLinks: false
