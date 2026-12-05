@@ -1,6 +1,6 @@
 services:
   webtop:
-    image: lscr.io/linuxserver/webtop:debian-xfce@sha256:8e9a6a66f1ae3a92c50f928473f7ba8b85e581aaefaa023c6e39acd63873cf2f
+    image: lscr.io/linuxserver/webtop:debian-xfce@sha256:8672c5d53a7612c1f41eb080bb6354699bcbad175acdab3bf9c2c75feaf5f99a
     container_name: webtop
     hostname: webtop
     mac_address: f2:f9:00:00:68:07
