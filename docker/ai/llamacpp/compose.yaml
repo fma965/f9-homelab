@@ -24,7 +24,7 @@ services:
       # external_secrets) and interpolated in here by Compose itself -
       # not read from a .env file, which Doco-CD never writes to disk.
       LLAMA_API_KEY: ${LLAMA_API_KEY}
-    image: ghcr.io/ggml-org/llama.cpp:server-cuda@sha256:4e6f259ed676341a95570fec504ca9d7402ae3fd265c3470afe7f7261112d0bb
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda@sha256:17fc3f82732424c3c12f015838fdfa1ddf3b61340e11c15872a8685364362df8
     volumes:
       - /mnt/apps/appdata/llamacpp/models:/models:ro
     command: >-
