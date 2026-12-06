@@ -1,7 +1,7 @@
 services:
   piper:
     container_name: piper
-    image: rhasspy/wyoming-piper:latest@sha256:333622ab9e4bcd00c80a37219b90a1a9d6aa3fd1ad34e0a6e3bddd36ee999efd
+    image: rhasspy/wyoming-piper:latest@sha256:9b15f47149d15cca372ab198bd7968b48489fde40e5908c906236f748f969839
     hostname: piper
     mac_address: f2:f9:00:00:68:01
     networks:
