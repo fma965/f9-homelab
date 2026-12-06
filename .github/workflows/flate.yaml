@@ -35,7 +35,8 @@ jobs:
         uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
         with:
           cache: false
-          install_args: github:home-operations/flate@v0.8.1
+          # Version comes from .mise/config.toml; a pin here breaks the locked install on the next bump
+          install_args: github:home-operations/flate
 
       - name: Run Flate
         run: flate test all -p ./kubernetes/apps
