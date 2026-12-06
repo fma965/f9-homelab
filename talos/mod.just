@@ -53,6 +53,10 @@ upgrade-k8s version:
 upgrade-node node *args:
     talosctl -n "{{ node }}" upgrade -i "$(just talos machine-image "{{ node }}")" -m powercycle --timeout=10m {{ args }}
 
+[doc('Validate every node config with throwaway secrets')]
+validate:
+    "{{ source_directory() }}/validate.sh"
+
 [private]
 schematic-file node="":
     file="{{ source_directory() }}/schematic.yaml.j2"

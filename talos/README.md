@@ -15,6 +15,7 @@ rendered on demand and pushed to nodes with `talosctl`.
 | `nodes/<role>/<node>.schematic.yaml.j2` | Optional per-node schematic override                                      |
 | `schematic.yaml.j2`                     | Shared [Image Factory](https://factory.talos.dev) schematic               |
 | `mod.just`                              | Recipes (`just talos ...`)                                                |
+| `validate.sh`                           | Config validation with throwaway secrets, also run by CI                  |
 
 ## Rendering
 
@@ -35,7 +36,7 @@ new documents are appended.
   by which `nodes/<role>/` directory contains the node file, and `machine.type` is set by the role
   patch, not the node file.
 - **Secrets never live in this repo.** All sensitive values are `op://kubernetes/talos/...`
-  references resolved at render time.
+  references resolved at render time. A new reference also needs a stand-in in `validate.sh`.
 
 ## Gotchas
 
@@ -51,6 +52,7 @@ new documents are appended.
 ## Common tasks
 
 ```sh
+just talos validate                    # validate every node config (no 1Password needed)
 just talos render-config <node>        # render a node's full machine config to stdout
 just talos apply-node <node>           # render and apply (talosctl apply-config)
 just talos upgrade-node <node>         # upgrade Talos using the node's schematic image
