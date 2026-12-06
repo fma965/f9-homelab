@@ -1,0 +1,43 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: Talos
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - talos/**
+      - .minijinja.toml
+      - .mise/config.toml
+      - .github/workflows/talos.yaml
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Talos - Validate
+    # Renders every node config with generated throwaway secrets, so there are no 1Password, cluster or Talos
+    # credentials here.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Mise
+        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        with:
+          cache: false
+          # Versions come from .mise/config.toml
+          install_args: talos github:mitsuhiko/minijinja yq
+
+      - name: Validate Talos configs
+        run: ./talos/validate.sh
