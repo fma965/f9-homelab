@@ -29,9 +29,14 @@ spec:
         - ports:
             - port: "1883"
               protocol: TCP
+    # Cilium rejects the whole policy if fromCIDR and fromCIDRSet share a rule
     - fromCIDR:
         - 10.10.30.0/24 # NoT VLAN (Harmony Hub, hot tub bridge)
-      fromCIDRSet:
+      toPorts:
+        - ports:
+            - port: "1883"
+              protocol: TCP
+    - fromCIDRSet:
         - cidrGroupRef: nas # TrueNAS (Frigate)
       toPorts:
         - ports:
