@@ -46,7 +46,11 @@ Capacity and performance are part of each area, not a separate one: every area r
 
 Read the reference for each area in scope before checking it. Its list is the minimum: follow anything odd to its cause.
 
-For a parallel run, give each subagent the paths to this file and its reference, the repository and private-repository paths, the ignore list, and the open risk IDs. Tell it that it is strictly read-only and writes no files, and to return: findings (severity, what, evidence, suggested fix), one health line, checks it could not run, and how many ignored items it matched. Verify every "Fix now" finding yourself before reporting it.
+For a parallel run, give each subagent the paths to this file and its reference, the repository and private-repository paths, the ignore list, and the open risk IDs it owns. Tell it that it is strictly read-only and writes no files, and to return: findings (severity, what, evidence, suggested fix), one health line, checks it could not run, the state of each open risk it was given, and how many ignored items it matched. Verify every "Fix now" finding yourself before reporting it.
+
+### Open risks
+
+Re-check every open risk in the register against the live system, in whichever area owns it (a single-area run checks that area's risks). Give each one a state, with the evidence: **unchanged**, **better**, **worse**, **resolved** (propose closing it) or **not checked** (say why). A risk carried over from the last report without a fresh check is "not checked".
 
 ## 4. Judge
 
@@ -57,7 +61,7 @@ For a parallel run, give each subagent the paths to this file and its reference,
 | **Worth knowing** | Tidying, drift, optional updates, trends                                                                        |
 
 - **Ignore list:** drop matching items and report only the count. An entry past its review date, or whose condition got materially worse, is reported again. Propose new entries; add one only when the user agrees.
-- **Open or accepted risks** in the register are not new findings. Mention them by ID only if their state changed.
+- **Open risks** are not new findings: report them in their own list, not under the severities, unless one got worse. **Accepted risks** are mentioned only if their state changed.
 - **Compare with the last report:** mark each finding **new**, **still open** or **worse**, and list what was resolved.
 - Group symptoms under one cause: a dead integration is one finding, not hundreds of entities.
 

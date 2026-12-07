@@ -10,6 +10,14 @@ Read the Home Assistant skill guide first. It runs as a container in the cluster
 - Persistent notifications.
 - **`restored` or unavailable does not mean orphaned.** Check the config entry's state first, and group by integration.
 
+## Component updates
+
+Report them; never install or skip one.
+
+- `ha_manage_updates` with `list`, and every `update` entity that is `on`: Core, custom integrations, dashboard cards and themes from the Marketplace (`ha_get_hacs_info`), ESPHome, Zigbee and Matter firmware.
+- For each, give the installed and available versions. Read the release notes of custom integrations and cards for breaking changes, and of anything crossing a major version.
+- Also report skipped updates, custom repositories that are archived or removed, and components that offer no update entity (say they were not checked).
+
 ## Batteries and devices
 
 - Batteries under 20 % (and the battery-low binary sensors).
