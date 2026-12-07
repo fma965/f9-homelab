@@ -23,4 +23,4 @@ Background: `docs/security/` in the private repository (exposure map, risk regis
 
 ## Risk register
 
-For each open item, say whether the live system still matches. List new risks as proposed entries and resolved ones as proposed closures; do not edit the register.
+Every open risk is re-checked on each full review (see step 3 of the skill); this area takes the security ones and any no other area owns. List new risks as proposed entries and resolved ones as proposed closures; do not edit the register.

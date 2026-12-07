@@ -5,7 +5,8 @@ Report updates; never install them. Use the renovate-review skill if the user as
 ## Pending updates
 
 - Open Renovate pull requests (`gh pr list`): old, failing, conflicting, major or security ones first. Check the Dependency Dashboard issue for blocked or errored updates.
-- TrueNAS, UniFi (devices and applications), Home Assistant integrations and device firmware (`ha_manage_updates` with `list`), Talos and Kubernetes support windows.
+- TrueNAS, UniFi (devices and applications), Talos and Kubernetes support windows.
+- Home Assistant: the Component updates section of [home-assistant.md](home-assistant.md).
 - Announced breaking changes or deprecations that this setup uses.
 
 ## CI and automation
