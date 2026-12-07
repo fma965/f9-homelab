@@ -7,7 +7,7 @@ Lead with the verdict in one or two sentences, then:
 1. **Fix now**, **Fix soon**, **Worth knowing**: one line each with what, why it matters, and new / still open / worse. Omit an empty heading's list but say there is nothing in it.
 2. **Areas:** one health line per area reviewed.
 3. **Not checked:** what and why.
-4. Resolved since last time, number ignored, and the pull request link.
+4. Resolved since last time, number ignored, and the commit.
 
 Plain words; name the thing a person would recognise before its resource or entity ID.
 
@@ -64,16 +64,14 @@ Match narrowly (a named device or alert, not a whole area).
 
 Create `docs/reviews/index.md` (what these reports are, with a link to each) and `docs/reviews/ignore.md` with the empty table. Add a `Reviews:` section to `nav:` in `mkdocs.yml`. On the first run, offer likely ignore entries (devices that are normally off) for the user to approve.
 
-## Pull request
+## Commit
 
 Do not disturb the private checkout, which may be on another branch with work in progress. Use a temporary worktree:
 
 ```sh
 docs="$repo/../f9-homelab-docs"
 git -C "$docs" fetch origin
-git -C "$docs" worktree add <temporary-dir> -b docs/homelab-review-YYYY-MM-DD origin/main
+git -C "$docs" worktree add --detach <temporary-dir> origin/main
 ```
 
-Add the report, link it from `docs/reviews/index.md` and `nav:`, and run the strict build from `docs-site.md` if Docker is available (otherwise say the pull request's workflow will run it). Commit as `docs(reviews): homelab review YYYY-MM-DD`, push, open the pull request, then remove the worktree. Do not merge it.
-
-If an earlier review pull request is still open, read its report as the previous baseline and say it is unmerged.
+Add the report, link it from `docs/reviews/index.md` and `nav:`, and run the strict build from `docs-site.md` if Docker is available (otherwise check the workflow after pushing). Commit as `docs(reviews): homelab review YYYY-MM-DD`, push with `git push origin HEAD:main`, then remove the worktree.
