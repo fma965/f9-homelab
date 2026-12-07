@@ -22,6 +22,7 @@ Report them; never install or skip one.
 
 - Batteries under 20 % (and the battery-low binary sensors).
 - Zigbee, Matter, Thread and ESPHome devices unavailable or not reporting for over 24 hours; weak links; Zigbee2MQTT bridge state. Phones, TVs and similar belong on the ignore list.
+- Devices that look available but do not answer commands: count failed commands per device over 14 days (Zigbee2MQTT `Publish 'set' ... failed` in VictoriaLogs, and the Matter equivalent).
 - Safety devices (smoke, leak, water shut-off, locks, cameras, alarms) that are unavailable are Fix now.
 
 ## Automations and scripts

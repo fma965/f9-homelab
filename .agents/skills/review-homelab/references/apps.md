@@ -25,4 +25,4 @@ There is no connector for these apps: use their logs, Prometheus and Kubernetes.
 
 ## Other
 
-Immich jobs (thumbnails, machine learning) not backing up; Bambuddy, Obico and the 3D printer reachable; MCP servers behind Agent Gateway answering.
+Immich jobs (thumbnails, machine learning) not backing up, and its integrity report (files missing from disk, files it does not know about); Bambuddy, Obico and the 3D printer reachable; MCP servers behind Agent Gateway answering.
