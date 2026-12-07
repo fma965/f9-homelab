@@ -1,0 +1,21 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/monitoring.coreos.com/prometheusrule_v1.json
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: unifi-backup
+spec:
+  groups:
+    - name: unifi-backup
+      rules:
+        - alert: UnifiBackupStale
+          annotations:
+            description: The unifi-backup CronJob has not succeeded in more than 36 hours.
+            summary: The nightly UniFi backup is not completing.
+          expr: |-
+            time() - kube_cronjob_status_last_successful_time{namespace="default", cronjob="unifi-backup"} > 36 * 3600
+            or
+            absent(kube_cronjob_status_last_successful_time{namespace="default", cronjob="unifi-backup"})
+          for: 15m
+          labels:
+            severity: warning

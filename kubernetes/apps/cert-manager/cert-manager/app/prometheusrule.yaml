@@ -30,6 +30,17 @@ spec:
           labels:
             severity: critical
 
+        # Renewal is due well before this, so firing means it has been failing
+        - alert: CertManagerCertExpiringSoon
+          expr: |-
+            min by (name, exported_namespace) (certmanager_certificate_expiration_timestamp_seconds) - time() < 36 * 3600
+          for: 15m
+          annotations:
+            summary: >-
+              The cert {{ $labels.name }} expires in less than 36 hours
+          labels:
+            severity: critical
+
         - alert: CertManagerHittingRateLimits
           expr: |-
             sum by (host) (rate(certmanager_http_acme_client_request_count{status="429"}[5m])) > 0
