@@ -22,6 +22,7 @@ Report them; never install or skip one.
 
 - Batteries under 20 % (and the battery-low binary sensors).
 - Zigbee, Matter, Thread and ESPHome devices unavailable or not reporting for over 24 hours; weak links; Zigbee2MQTT bridge state. Phones, TVs and similar belong on the ignore list.
+- Devices that look available but do not answer commands: count failed commands per device over 14 days (Zigbee2MQTT `Publish 'set' ... failed` in VictoriaLogs, and the Matter equivalent).
 - Safety devices (smoke, leak, water shut-off, locks, cameras, alarms) that are unavailable are Fix now.
 
 ## Automations and scripts
@@ -42,6 +43,7 @@ A template that reads a missing entity shows `unknown` or a default and raises n
 
 ## Energy and heating
 
+- Every statistic the Energy dashboard uses (`ha_manage_energy_prefs` with `get`) exists and is recorded: a sensor excluded from the recorder stays listed and draws nothing.
 - Octopus Energy and other tariff data current; gaps in energy statistics; orphaned statistics.
 - Thermostats not reaching target, calling for heat for unusually long, or in an unexpected mode; boiler and TRV agreement.
 - Power or water use well outside the usual pattern for the time of year, and always-on load creeping up.

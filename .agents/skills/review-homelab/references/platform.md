@@ -22,6 +22,7 @@ Use the Flux and Kubernetes connectors, or local `kubectl`, `flux` and `talosctl
 
 - Ceph: `kubectl -n rook-ceph get cephcluster`, `ceph_health_status`, OSDs up and in, pool fill, slow operations, scrub age.
 - PVC fill from `kubelet_volume_stats_available_bytes`; project days until full for anything growing.
+- Leftover volumes: RBD images with no PersistentVolume, and images in the trash. Compare `rbd ls` with the volumes' `imageName`; report the space and never delete one during the review.
 
 ## Postgres
 

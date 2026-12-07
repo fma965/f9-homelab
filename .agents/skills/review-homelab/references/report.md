@@ -5,7 +5,7 @@
 Lead with the verdict in one or two sentences, then:
 
 1. **Fix now**, **Fix soon**, **Worth knowing**: one line each with what, why it matters, and new / still open / worse. Omit an empty heading's list but say there is nothing in it.
-2. **Open risks:** each ID with its state; one line for all the unchanged ones.
+2. **Open risks:** each ID with its state; one line for all the unchanged ones. Then the outstanding issues that are now fixed.
 3. **Areas:** one health line per area reviewed.
 4. **Not checked:** what and why.
 5. Resolved since last time, number ignored, and the commit.
@@ -35,6 +35,11 @@ Scope, verdict and the number of findings by severity. A dated snapshot, not cur
 
 | ID  | Risk | State | Evidence |
 | --- | ---- | ----- | -------- |
+
+## Outstanding issues
+
+| Issue | State | Evidence |
+| ----- | ----- | -------- |
 
 ## Area health
 
