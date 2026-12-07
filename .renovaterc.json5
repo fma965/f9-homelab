@@ -169,6 +169,13 @@
       matchUpdateTypes: ["digest"],
       schedule: ["before 6am on Monday"],
     },
+    {
+      // Ceph stable releases are x.2.z; other minor numbers are development builds.
+      description: "Only offer stable Ceph releases",
+      matchDatasources: ["docker"],
+      matchPackageNames: ["quay.io/ceph/ceph"],
+      allowedVersions: "/^v\\d+\\.2\\.\\d+$/",
+    },
     // Grouping rules
     {
       description: "Actions Runner Controller Group",
