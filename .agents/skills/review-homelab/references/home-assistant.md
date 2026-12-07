@@ -1,0 +1,43 @@
+# Home Assistant
+
+Read the Home Assistant skill guide first. It runs as a container in the cluster, so there is no Supervisor and no apps (add-ons). Background: `docs/home-assistant/` in the private repository.
+
+## Broken things
+
+- `ha_get_system_health` with `repairs,dead_entities,config_check,config_flows,integration_startup,database_usage,zha_network,matter_network,thread_network`.
+- Integrations not loaded, retrying or asking to re-authenticate (`ha_get_integration`).
+- `ha_get_logs(source="system")`: recurring errors, by count.
+- Persistent notifications.
+- **`restored` or unavailable does not mean orphaned.** Check the config entry's state first, and group by integration.
+
+## Batteries and devices
+
+- Batteries under 20 % (and the battery-low binary sensors).
+- Zigbee, Matter, Thread and ESPHome devices unavailable or not reporting for over 24 hours; weak links; Zigbee2MQTT bridge state. Phones, TVs and similar belong on the ignore list.
+- Safety devices (smoke, leak, water shut-off, locks, cameras, alarms) that are unavailable are Fix now.
+
+## Automations and scripts
+
+- Disabled, unavailable or failing (`ha_get_automation_traces`, errors and aborted runs).
+- References to entities or devices that do not exist (the Spook repairs help). Search by exact entity ID; without the `ha_mcp_tools` component, config search can be incomplete, so say so.
+- Enabled automations that have not triggered in 90 days: Worth knowing, since seasonal ones are normal.
+
+## Dashboards
+
+Check every storage dashboard (`ha_config_get_dashboard(list_only=True)`). Full configs are large: let them save to a file and extract with a script.
+
+1. Collect every entity ID, including ones inside JavaScript and Jinja templates, `custom_fields`, `triggers_update`, badges and card templates. Note IDs built from fragments (`'sensor.x_' + side`) and resolve them by hand.
+2. Test them in one `ha_eval_template` call: `states[id] is none` means it does not exist.
+3. Check dashboard resources that fail to load.
+
+A template that reads a missing entity shows `unknown` or a default and raises no error, so this is the only way to find it.
+
+## Energy and heating
+
+- Octopus Energy and other tariff data current; gaps in energy statistics; orphaned statistics.
+- Thermostats not reaching target, calling for heat for unusually long, or in an unexpected mode; boiler and TRV agreement.
+- Power or water use well outside the usual pattern for the time of year, and always-on load creeping up.
+
+## Size
+
+Database size and its largest entities; entities writing far more than their use justifies.
