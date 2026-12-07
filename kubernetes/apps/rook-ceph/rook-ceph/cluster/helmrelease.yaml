@@ -46,14 +46,14 @@ spec:
       resources:
         mgr:
           limits:
-            memory: 1Gi
+            memory: 2Gi
           requests:
             cpu: 100m
             memory: 320Mi
         mon:
           limits:
             cpu: 1000m
-            memory: 1024Mi
+            memory: 2Gi
           requests:
             cpu: 100m
             memory: 320Mi
