@@ -63,8 +63,8 @@ For a parallel run, give each subagent the paths to this file and its reference,
 
 ## 5. Report
 
-Follow [report.md](references/report.md): a severity-ranked summary in the chat, and a dated report in the private repository as a pull request. Opening that pull request needs no further permission. Do not merge it. Do not edit the risk register or other docs pages; list what is stale or missing in the report.
+Follow [report.md](references/report.md): a severity-ranked summary in the chat, and a dated report committed to `main` of the private repository. That commit needs no further permission. Do not edit the risk register or other docs pages; list what is stale or missing in the report.
 
 ## 6. Offer fixes
 
-After the summary, list the fixes you could make and ask which to do. Do only those, one at a time, following `AGENTS.md` (repository changes go through a pull request, with its documentation pull request when it is a major change). Say which cannot be undone and offer a backup first. Verify each fix and report what happened.
+After the summary, list the fixes you could make and ask which to do. Do only those, one at a time, following `AGENTS.md` (changes to this repository go through a pull request; documentation for a major change is committed to the private repository afterwards). Say which cannot be undone and offer a backup first. Verify each fix and report what happened.
