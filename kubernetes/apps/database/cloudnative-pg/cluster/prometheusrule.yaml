@@ -65,3 +65,34 @@ spec:
           for: 1m
           labels:
             severity: warning
+        - alert: PostgresBaseBackupStale
+          annotations:
+            description: No new base backup for {{ $labels.job }} in more than 36 hours.
+            summary: The nightly Postgres base backup has not completed.
+          expr: |-
+            time() - max by (job) (barman_cloud_cloudnative_pg_io_last_available_backup_timestamp) > 36 * 3600
+          for: 15m
+          labels:
+            severity: warning
+        - alert: PostgresBaseBackupMetricAbsent
+          annotations:
+            description: No base backup timestamp for {{ $labels.job }}, so its backup age cannot be checked.
+            summary: A Postgres backup metric is missing.
+          expr: |-
+            absent(barman_cloud_cloudnative_pg_io_last_available_backup_timestamp{job="database/postgres18-metrics"})
+            or
+            absent(barman_cloud_cloudnative_pg_io_last_available_backup_timestamp{job="database/hass-postgres-metrics"})
+          for: 1h
+          labels:
+            severity: warning
+        - alert: PostgresDumpStale
+          annotations:
+            description: The cnpg-backup CronJob has not succeeded in more than 3 hours.
+            summary: The hourly database dump is not completing.
+          expr: |-
+            time() - kube_cronjob_status_last_successful_time{namespace="database", cronjob="cnpg-backup"} > 3 * 3600
+            or
+            absent(kube_cronjob_status_last_successful_time{namespace="database", cronjob="cnpg-backup"})
+          for: 15m
+          labels:
+            severity: warning
