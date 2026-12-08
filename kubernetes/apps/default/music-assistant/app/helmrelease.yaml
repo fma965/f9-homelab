@@ -45,7 +45,8 @@ spec:
                 memory: 2048Mi
             securityContext:
               allowPrivilegeEscalation: false
-              readOnlyRootFilesystem: true
+              # The YouTube Music provider installs yt-dlp into the venv each time it loads
+              readOnlyRootFilesystem: false
               capabilities:
                 drop:
                   - ALL
