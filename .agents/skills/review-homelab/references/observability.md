@@ -28,6 +28,11 @@ VictoriaLogs, last 24 hours compared with the previous 7 days.
 - Tunnel pods healthy and connected. With the Cloudflare connector signed in: tunnel status, DNS records that point at nothing, security events and rule changes.
 - SMTP relay logs: rejected or deferred mail, authentication failures.
 
+## Renewals and bills
+
+- Domain registrations and any paid service the house depends on (DNS, off-site storage, mail, monitoring): the renewal date, and whether it renews by itself.
+- Payment methods about to expire. What no tool can see is _not checked_: say which, so the owner can look.
+
 ## Power
 
 - UPS through `snmp-exporter`: `upsBasicBatteryStatus`, `upsBasicOutputStatus`, `upsAdvBatteryCapacity`, runtime remaining and replace-battery indicator, plus transfers to battery in the last 30 days.

@@ -25,14 +25,16 @@ The argument picks the area; none means all of them. Accept obvious aliases (`k8
 | Area             | Reference                                         | Covers                                                             |
 | ---------------- | ------------------------------------------------- | ------------------------------------------------------------------ |
 | `platform`       | [platform.md](references/platform.md)             | Flux, workloads, Talos, hardware, Ceph, Postgres, secrets          |
-| `observability`  | [observability.md](references/observability.md)   | Alerts, logs, certificates, DNS, Cloudflare, mail, power           |
+| `observability`  | [observability.md](references/observability.md)   | Alerts, logs, certificates, DNS, Cloudflare, mail, renewals, power |
 | `backups`        | [backups.md](references/backups.md)               | Every backup path and whether a restore is really possible         |
 | `nas`            | [nas.md](references/nas.md)                       | TrueNAS and the Docker host stacks, cameras                        |
 | `network`        | [network.md](references/network.md)               | UniFi devices, Wi-Fi, switching, WAN, VPN                          |
 | `security`       | [security.md](references/security.md)             | Exposure, authentication, firewall, accounts, risk register        |
 | `home-assistant` | [home-assistant.md](references/home-assistant.md) | Integrations, devices, automations, dashboards, energy and heating |
 | `apps`           | [apps.md](references/apps.md)                     | Household apps, Paperless, media pipeline                          |
-| `updates`        | [updates.md](references/updates.md)               | Pending updates, Renovate, CI, drift between git, live and docs    |
+| `updates`        | [updates.md](references/updates.md)               | Open pull requests, pending updates, CI, drift (git, live, docs)   |
+
+Only the homelab is in scope: servers hosted elsewhere for other projects are not part of it.
 
 Capacity and performance are part of each area, not a separate one: every area reports what is filling up, running hot or getting slower, with a trend where Prometheus has the history.
 

@@ -6,9 +6,10 @@ Lead with the verdict in one or two sentences, then:
 
 1. **Fix now**, **Fix soon**, **Worth knowing**: one line each with what, why it matters, and new / still open / worse. Omit an empty heading's list but say there is nothing in it.
 2. **Open risks:** each ID with its state; one line for all the unchanged ones. Then the outstanding issues that are now fixed.
-3. **Areas:** one health line per area reviewed.
-4. **Not checked:** what and why.
-5. Resolved since last time, number ignored, and the commit.
+3. **Pull requests** (when `updates` is in scope): by urgency, each with its reason, then the merge commands in one code block, in the order to run them.
+4. **Areas:** one health line per area reviewed.
+5. **Not checked:** what and why.
+6. Resolved since last time, number ignored, and the commit.
 
 Plain words; name the thing a person would recognise before its resource or entity ID.
 
@@ -40,6 +41,11 @@ Scope, verdict and the number of findings by severity. A dated snapshot, not cur
 
 | Issue | State | Evidence |
 | ----- | ----- | -------- |
+
+## Pull requests
+
+| PR  | What it changes | Urgency | Why merge or not | Check afterwards |
+| --- | --------------- | ------- | ---------------- | ---------------- |
 
 ## Area health
 

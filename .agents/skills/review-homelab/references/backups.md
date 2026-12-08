@@ -20,5 +20,6 @@
 
 - Read the "Restore tests" table. A test older than a quarter, or never done, is a finding. Do not run a restore during the review; offer one afterwards.
 - Off-site copies are present, recent and independent of the NAS.
+- Each off-site target has room to grow. If its free space or quota cannot be read, mark it not checked.
 - The recovery prerequisites the docs name (repository password and credentials in 1Password, deploy keys) are still referenced correctly. Check names only, never values.
 - Recovery steps still match reality: bucket, host, resource and path names.
