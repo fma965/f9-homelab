@@ -19,7 +19,7 @@ You don't need to know anything technical. Pick what you want to do below.
 | Control lights, heating and so on           | [Home Assistant](services/home-assistant.md)   |
 | Control them when Home Assistant is down (home only) | [Emergency Control](services/emergency-control.md) |
 | Find out where we keep something (home only)| [Homebox](services/homebox.md)                 |
-| Look at the cameras (home only)             | [Cameras](services/cameras.md)                 |
+| Look at the cameras                         | [Cameras](services/cameras.md)                 |
 | Use the 3D printer                          | [3D printing](services/3d-printing.md)         |
 | Ask an AI assistant                         | [AI chat](services/ai-chat.md)                 |
 | Find games we can play together | [Games Manager](services/games-manager.md) |
@@ -30,7 +30,7 @@ You don't need to know anything technical. Pick what you want to do below.
 
 ## Where does it work?
 
-Most sites open anywhere, at home or away. A few only open **at home**, on the house Wi-Fi or plugged in: the cameras, Homebox, the download sites and printing. They are marked "(home only)" above and listed in [Which site do I use?](getting-started/which-site.md).
+Most sites open anywhere, at home or away. A few only open **at home**, on the house Wi-Fi or plugged in: Homebox, the download sites and printing. They are marked "(home only)" above and listed in [Which site do I use?](getting-started/which-site.md).
 
 ## The home page
 
