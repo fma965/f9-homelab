@@ -68,7 +68,7 @@ Read the matching skill before performing these tasks:
 - Add a Kubernetes application: `.agents/skills/add-app/SKILL.md`.
 - Deploy or change a stack on the NAS Docker host: `.agents/skills/add-docker-app/SKILL.md`.
 - Review a Renovate update: `.agents/skills/renovate-review/SKILL.md`.
-- Review or health-check the homelab: `.agents/skills/review-homelab/SKILL.md`.
+- Review or health-check the home or homelab: `.agents/skills/review-home/SKILL.md`.
 - Review a pull request: also read `.agents/instructions/pr-review.instructions.md`. Renovate guidance supplements, rather than replaces, the general review procedure.
 
 Detailed task guidance does not grant tool permissions or override repository policy. Markdown references are not automatic includes; load the applicable guidance explicitly.

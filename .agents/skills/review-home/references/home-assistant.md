@@ -31,6 +31,11 @@ Report them; never install or skip one.
 - References to entities or devices that do not exist (the Spook repairs help). Search by exact entity ID; without the `ha_mcp_tools` component, config search can be incomplete, so say so.
 - Enabled automations that have not triggered in 90 days: Worth knowing, since seasonal ones are normal.
 
+## Safety automations and lists
+
+- Every automation that protects the house or its contents (leaks, power cut and restore, UPS, fridge and freezer, doors and locks): enabled, its entities exist, its notification reaches somebody, and its traces show it has worked. One that has never run is **not verified**, not healthy: say how it could be tested.
+- Lists that go stale: a socket or plug missing from the "Restore after power cut" label, a new leak sensor or lock missing from its automation or dashboard, a new service with no status-page check.
+
 ## Dashboards
 
 Check every storage dashboard (`ha_config_get_dashboard(list_only=True)`). Full configs are large: let them save to a file and extract with a script.

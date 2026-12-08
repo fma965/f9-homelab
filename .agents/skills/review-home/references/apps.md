@@ -5,6 +5,7 @@ The app list is `kubernetes/apps/` on `origin/main`.
 ## Are the apps usable?
 
 - Gatus results and gateway error rates and latency per route over 7 days.
+- Housemate guides (`docs/guides/`, served by the `help` app): addresses, app names and steps still match how things work. Report wrong or missing guides.
 - A healthy pod is not enough: look for upstream, database and login errors in each app's logs.
 - The housemate guides (`docs/guides/`) still describe services that exist.
 

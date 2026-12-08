@@ -18,7 +18,7 @@ Plain words; name the thing a person would recognise before its resource or enti
 Path: `docs/reviews/YYYY-MM-DD.md`; add `-<area>` for a single area.
 
 ```markdown
-# Homelab review, D Mon YYYY
+# Home review, D Mon YYYY
 
 !!! abstract "What this page covers"
 Scope, verdict and the number of findings by severity. A dated snapshot, not current state.
@@ -91,4 +91,4 @@ git -C "$docs" fetch origin
 git -C "$docs" worktree add --detach <temporary-dir> origin/main
 ```
 
-Add the report, link it from `docs/reviews/index.md` and `nav:`, and run the strict build from `docs-site.md` if Docker is available (otherwise check the workflow after pushing). Commit as `docs(reviews): homelab review YYYY-MM-DD`, push with `git push origin HEAD:main`, then remove the worktree.
+Add the report, link it from `docs/reviews/index.md` and `nav:`, and run the strict build from `docs-site.md` if Docker is available (otherwise check the workflow after pushing). Commit as `docs(reviews): home review YYYY-MM-DD`, push with `git push origin HEAD:main`, then remove the worktree.

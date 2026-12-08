@@ -1,9 +1,9 @@
 ---
-name: review-homelab
-description: Use when asked to review, audit or health-check the homelab, in full or for one area (platform, observability, backups, nas, network, security, home-assistant, apps, updates) - checks Kubernetes, Talos, Home Assistant, TrueNAS, UniFi and related services, reports by severity, and saves a dated report in the private documentation repository
+name: review-home
+description: Use when asked to review, audit or health-check the home or homelab, in full or for one area (platform, observability, backups, nas, network, security, home-assistant, apps, updates, upkeep) - checks Kubernetes, Talos, Home Assistant, TrueNAS, UniFi, related services and household upkeep, reports by severity, and saves a dated report in the private documentation repository
 ---
 
-# Review the homelab
+# Home review
 
 Find what is broken, at risk or drifting across the whole house, say how bad it is, and record it. `AGENTS.md` remains authoritative.
 
@@ -33,6 +33,7 @@ The argument picks the area; none means all of them. Accept obvious aliases (`k8
 | `home-assistant` | [home-assistant.md](references/home-assistant.md) | Integrations, devices, automations, dashboards, energy and heating |
 | `apps`           | [apps.md](references/apps.md)                     | Household apps, Paperless, media pipeline                          |
 | `updates`        | [updates.md](references/updates.md)               | Open pull requests, pending updates, CI, drift (git, live, docs)   |
+| `upkeep`         | [upkeep.md](references/upkeep.md)                 | Servicing, safety tests, consumables, batteries, warranties        |
 
 Only the homelab is in scope: servers hosted elsewhere for other projects are not part of it.
 
@@ -70,6 +71,7 @@ Re-check each row of `docs/operations/outstanding-issues.md` in whichever area o
 
 - **Ignore list:** drop matching items and report only the count. An entry past its review date, or whose condition got materially worse, is reported again. Propose new entries; add one only when the user agrees.
 - **Open risks** are not new findings: report them in their own list, not under the severities, unless one got worse. **Accepted risks** are mentioned only if their state changed.
+- **Seasonal:** something the owner has put away or switched off for a time (decorations in its socket, heating off for summer) is not a fault. Propose an ignore entry whose review date is when it should be back.
 - **Compare with the last report:** mark each finding **new**, **still open** or **worse**, and list what was resolved.
 - Group symptoms under one cause: a dead integration is one finding, not hundreds of entities.
 
