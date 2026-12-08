@@ -11,7 +11,7 @@ Find what is broken, at risk or drifting across the whole house, say how bad it 
 
 - **Read-only during the review.** No apply, reconcile, restart, upgrade, delete, acknowledge, dismiss, speed test, RF scan or Home Assistant service call. Fixes come afterwards (step 6). The only writes during a review are the report files (step 5).
 - **This repository is public.** Findings, addresses, device names, entity IDs and weaknesses go only in the chat and the private documentation repository. Never write them here, in a commit message here, or in a public issue.
-- **Never print secrets.** Do not read Secret data, run `just kube view-secret`, render Talos configuration or pull API keys out of pods to reach an app.
+- **Never print secrets.** Do not read Secret data, run `just kube view-secret`, render Talos configuration or pull API keys out of pods to reach an app. Do not select an app's stored settings, configuration or credential rows or columns from its database: query counts, states and named non-secret columns only.
 - **Evidence or "not checked".** A tool that is missing, unauthenticated or erroring makes that check _not checked_, with the reason. It is never "healthy".
 - **Verify before reporting.** A log line, an `unavailable` entity or an old `SUCCESS` is a lead. Confirm it is current and real, and say what confirmed it.
     - Before saying something never happens (pruning, rotation, a backup), find what is meant to do it, read its settings and check it has been running long enough for the result to show.
