@@ -21,11 +21,41 @@ kube-state-metrics:
         verbs:
           - list
           - watch
+      # Not Flux, but this list replaces any other values for it
+      - apiGroups:
+          - kopiur.home-operations.com
+        resources:
+          - repositoryreplications
+        verbs:
+          - list
+          - watch
   customResourceState:
     enabled: true
     config:
       spec:
         resources:
+          # When each off-site copy last succeeded, for the KopiurReplicationStale alert
+          - groupVersionKind:
+              group: kopiur.home-operations.com
+              version: v1alpha1
+              kind: RepositoryReplication
+            metricNamePrefix: kopiur
+            metrics:
+              - name: replication_last_success_timestamp_seconds
+                help: When the replication last succeeded.
+                each:
+                  type: Gauge
+                  gauge:
+                    path:
+                      - status
+                      - lastReplicated
+                labelsFromPath:
+                  exported_namespace:
+                    - metadata
+                    - namespace
+                  name:
+                    - metadata
+                    - name
           - groupVersionKind:
               group: kustomize.toolkit.fluxcd.io
               version: v1
