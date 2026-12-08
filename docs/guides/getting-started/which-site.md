@@ -27,7 +27,7 @@ The **Works** column says where each one opens: **Anywhere** means at home or aw
 | Status page | <https://status.f9.casa> | Is everything up? | Anywhere | None |
 
 !!! info "Home only sites"
-    Homebox, SABnzbd and qBittorrent only open when you are on the house Wi-Fi or plugged in at home. On mobile data or someone else's Wi-Fi they simply won't load, and that is on purpose. Away from home you can still see the cameras in the Home Assistant app. For anything else, ask Scott.
+    Homebox, SABnzbd and qBittorrent only open when you are on the house Wi-Fi or plugged in at home. On mobile data or someone else's Wi-Fi they simply won't load, and that is on purpose. If you need one of them while you are away, ask Scott.
 
 !!! note "F9 login"
     The **F9 login** is your one account, signed in with a passkey (no password). Jellyfin, Immich, Music Assistant, Home Assistant and the rest all use it, so there are no separate accounts to set up. See [Your account](your-account.md) for how passkeys work.
