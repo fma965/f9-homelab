@@ -4,7 +4,7 @@
 # archiving go through the Barman Cloud plugin. The one-time import from postgres17 has been replaced by a
 # recovery stanza (below) so that a recreated cluster restores from the backups. hass is not here: it has its
 # own cluster (hass-postgres). forgejo, synapse and app, and the roles of apps that no longer exist, stayed on
-# postgres17.
+# postgres17 (the `app` role is declared below only because the operator needs it).
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
@@ -32,6 +32,13 @@ spec:
   superuserSecret:
     name: cloudnative-pg-secret
   enableSuperuserAccess: true
+  # The recovery bootstrap defaults to an `app` database owned by `app`, and the instance manager sets that
+  # role's password on every pass. Without the role the pass fails before the metrics exporter role is made.
+  managed:
+    roles:
+      - name: app
+        ensure: present
+        login: true
   postgresql:
     extensions:
       - name: vchord
