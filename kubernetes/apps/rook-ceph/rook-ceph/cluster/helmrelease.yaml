@@ -12,7 +12,7 @@ spec:
   timeout: 10m
   values:
     cephImage:
-      # renovate: datasource=docker depName=quay.io/ceph/ceph versioning=loose
+      # renovate: datasource=docker depName=quay.io/ceph/ceph
       tag: v20.2.2
     cephClusterSpec:
       cephConfig:
