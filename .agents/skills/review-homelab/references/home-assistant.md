@@ -46,7 +46,15 @@ A template that reads a missing entity shows `unknown` or a default and raises n
 - Every statistic the Energy dashboard uses (`ha_manage_energy_prefs` with `get`) exists and is recorded: a sensor excluded from the recorder stays listed and draws nothing.
 - Octopus Energy and other tariff data current; gaps in energy statistics; orphaned statistics.
 - Thermostats not reaching target, calling for heat for unusually long, or in an unexpected mode; boiler and TRV agreement.
-- Power or water use well outside the usual pattern for the time of year, and always-on load creeping up.
+- Power, gas or water use well outside the usual pattern for the time of year, and always-on load or gas burnt with the heating off creeping up.
+
+## Home environment
+
+Use the recorder history, not only the value now.
+
+- Fridge and freezer temperatures out of range or climbing, and their alert automation enabled.
+- The comms cupboard and other places with equipment running hot, with the trend.
+- Damp: rooms whose humidity stays above about 65 % for days, compared with outside.
 
 ## Size
 
