@@ -26,3 +26,25 @@ spec:
         - ports:
             - port: "6443"
               protocol: TCP
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cilium.io/ciliumnetworkpolicy_v2.json
+# The ceph-csi operator gives the RBD controller its own NetworkPolicy that denies all ingress. A reply from a
+# monitor on the same node comes back through the monitor's Service and is evaluated as new traffic, so allow the
+# monitors in on the ephemeral ports.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: rook-ceph-rbd-ctrlplugin
+spec:
+  endpointSelector:
+    matchLabels:
+      app: rook-ceph.rbd.csi.ceph.com-ctrlplugin
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            app: rook-ceph-mon
+      toPorts:
+        - ports:
+            - port: "32768"
+              endPort: 60999
+              protocol: TCP
