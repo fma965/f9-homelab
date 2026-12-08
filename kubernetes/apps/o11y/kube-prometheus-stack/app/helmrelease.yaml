@@ -116,7 +116,7 @@ spec:
             cpu: 50m
             memory: 1Gi
           limits:
-            memory: 4Gi
+            memory: 6Gi
         storageSpec:
           volumeClaimTemplate:
             spec:
