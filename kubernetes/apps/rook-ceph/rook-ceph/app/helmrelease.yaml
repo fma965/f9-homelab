@@ -21,4 +21,5 @@ spec:
       requests:
         cpu: 100m # unchangable
         memory: 128Mi # unchangable
-      limits: {}
+      limits:
+        memory: 1Gi
