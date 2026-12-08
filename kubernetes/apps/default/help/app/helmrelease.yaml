@@ -94,20 +94,6 @@ spec:
             app:
               - path: /etc/nginx/conf.d/default.conf
                 subPath: nginx.conf
-      private:
-        type: custom
-        volumeSpec:
-          secret:
-            secretName: help-secret
-            optional: true
-        advancedMounts:
-          help:
-            build:
-              - path: /private
-                readOnly: true
-            refresh:
-              - path: /private
-                readOnly: true
       site:
         type: emptyDir
         advancedMounts:
