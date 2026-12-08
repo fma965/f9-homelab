@@ -40,6 +40,7 @@ spec:
                     name: openwebui-oidc-credentials
                     key: client_secret
               OPENID_PROVIDER_URL: "https://id.f9.casa/.well-known/openid-configuration"
+              HOME: /tmp # the image's HOME is /root
               TZ: "Europe/London"
               ENABLE_OAUTH_SIGNUP: "true"
               OAUTH_MERGE_ACCOUNTS_BY_EMAIL: "true"
@@ -53,6 +54,10 @@ spec:
             envFrom:
               - secretRef:
                   name: "{{ .Release.Name }}-secret"
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ["ALL"] }
             resources:
               limits:
                 memory: 2Gi
@@ -64,6 +69,13 @@ spec:
               startup:
                 enabled: false
     defaultPodOptions:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        # Always, so files left from when it ran as root become group-writable
+        fsGroupChangePolicy: Always
       labels:
         egress.cilium.io/gateway-external: "true"
         egress.cilium.io/web: "true"
@@ -98,3 +110,11 @@ spec:
         existingClaim: "{{ .Release.Name }}"
         globalMounts:
           - path: /app/backend/data
+      static:
+        type: emptyDir
+        globalMounts:
+          - path: /app/backend/open_webui/static # rewritten from the build at every start
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
