@@ -26,6 +26,56 @@ endpoints:
     conditions:
       - "[CONNECTED] == true"
 
+  - name: Immich machine learning
+    group: services
+    url: http://immich-machine-learning.docker.internal:3003/ping
+    interval: 1m
+    ui:
+      hide-hostname: true
+      hide-url: true
+    conditions:
+      - "[STATUS] == 200"
+
+  - name: llama.cpp
+    group: services
+    url: http://llamacpp.docker.internal:8080/health
+    interval: 1m
+    ui:
+      hide-hostname: true
+      hide-url: true
+    conditions:
+      - "[STATUS] == 200"
+
+  - name: Whisper
+    group: services
+    url: tcp://whisper.docker.internal:10300
+    interval: 1m
+    ui:
+      hide-hostname: true
+      hide-url: true
+    conditions:
+      - "[CONNECTED] == true"
+
+  - name: Piper
+    group: services
+    url: tcp://piper.docker.internal:10200
+    interval: 1m
+    ui:
+      hide-hostname: true
+      hide-url: true
+    conditions:
+      - "[CONNECTED] == true"
+
+  - name: CUPS
+    group: services
+    url: tcp://cups.docker.internal:631
+    interval: 1m
+    ui:
+      hide-hostname: true
+      hide-url: true
+    conditions:
+      - "[CONNECTED] == true"
+
 metrics: true
 
 storage:
