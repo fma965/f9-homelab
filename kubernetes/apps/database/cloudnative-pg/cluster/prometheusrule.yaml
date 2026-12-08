@@ -22,10 +22,13 @@ spec:
             severity: warning
         - alert: LongRunningTransaction
           annotations:
-            description: Pod {{ $labels.pod }} is taking more than 5 minutes (300 seconds) for a query.
-            summary: A query is taking longer than 5 minutes.
+            description: A transaction on {{ $labels.datname }} on pod {{ $labels.pod }} is over its limit (5 minutes, 20 for immich).
+            summary: A query is running too long.
+          # Immich's nightly housekeeping runs for well over 5 minutes.
           expr: |-
-            cnpg_backends_max_tx_duration_seconds > 300
+            cnpg_backends_max_tx_duration_seconds{datname!="immich"} > 300
+            or
+            cnpg_backends_max_tx_duration_seconds{datname="immich"} > 1200
           for: 1m
           labels:
             severity: warning
