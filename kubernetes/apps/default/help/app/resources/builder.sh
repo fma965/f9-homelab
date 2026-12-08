@@ -12,11 +12,30 @@ export HOME=/tmp
 export PYTHONDONTWRITEBYTECODE=1
 export NO_MKDOCS_2_WARNING=true
 
+# Replaces %%NAME%% in the guides with the file /private/NAME (from 1Password), so
+# private details are never in the repository. Anything left over reads "ask Scott".
+fill() {
+    python3 - "$SRC/docs/guides" <<'PY'
+import pathlib, re, sys
+
+def value(match):
+    file = pathlib.Path("/private") / match.group(1)
+    return file.read_text().strip() if file.is_file() else "ask Scott"
+
+for page in pathlib.Path(sys.argv[1]).rglob("*.md"):
+    text = page.read_text()
+    filled = re.sub(r"%%([A-Z_]+)%%", value, text)
+    if filled != text:
+        page.write_text(filled)
+PY
+}
+
 build() {
     rev=$(git -C "$SRC" rev-parse --short HEAD)
     site=guides
     dest="$SITE/$site-$rev"
     if [ ! -d "$dest" ]; then
+        fill
         mkdocs build --quiet --config-file "$SRC/docs/mkdocs.$site.yml" --site-dir "$dest"
     fi
     ln -sfn "$site-$rev" "$SITE/$site.tmp"
