@@ -11,6 +11,15 @@ spec:
   groups:
     - name: cloudnative-pg
       rules:
+        - alert: PostgresMetricsDown
+          annotations:
+            description: Pod {{ $labels.pod }} cannot read its database metrics, so the other Postgres alerts are blind.
+            summary: The Postgres metrics collector is failing.
+          expr: |-
+            cnpg_collector_up == 0
+          for: 15m
+          labels:
+            severity: warning
         - alert: LongRunningTransaction
           annotations:
             description: Pod {{ $labels.pod }} is taking more than 5 minutes (300 seconds) for a query.
