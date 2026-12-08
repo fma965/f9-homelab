@@ -74,6 +74,7 @@ nav:
   - AI:
       - AI chat (Open WebUI): services/ai-chat.md
   - Help:
+      - Emergencies: help/emergency.md
       - Is something down?: help/status.md
       - Troubleshooting: help/troubleshooting.md
   - Technical docs (admins): https://wiki.f9.casa/
