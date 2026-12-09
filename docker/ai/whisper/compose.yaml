@@ -13,7 +13,7 @@ services:
 
   whisper:
     container_name: whisper
-    image: rhasspy/wyoming-whisper:latest@sha256:c47201a3780a7561284006f2380340ece0f9386cfd88f6d758f2018ed24fdd6d
+    image: rhasspy/wyoming-whisper:latest@sha256:02221f39679d361139c410a092641e0eade7e1f8692925825ffda2053b5453f3
     hostname: whisper
     mac_address: f2:f9:00:00:68:02
     networks:
