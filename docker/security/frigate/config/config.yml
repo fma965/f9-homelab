@@ -103,24 +103,27 @@ go2rtc:
       - rtsp://{FRIGATE_DOORBELL_USER}:{FRIGATE_DOORBELL_PASSWORD}@{FRIGATE_DOORBELL_HOST}:8554/ch3
     front_camera:
       - rtsp://{FRIGATE_REOLINK_USER}:{FRIGATE_REOLINK_PASSWORD}@{FRIGATE_REOLINK_HOST}/Preview_01_main
-      # Opus copy of the AAC audio, for WebRTC in the browser
-      - ffmpeg:front_camera#audio=opus
+      # H.264 video and Opus audio, for WebRTC in the browser (the camera sends H.265, which many
+      # browsers and Android WebViews do not offer; go2rtc only transcodes when a client needs it)
+      - ffmpeg:front_camera#video=h264#audio=opus
 
     front_camera_sub:
       - rtsp://{FRIGATE_REOLINK_USER}:{FRIGATE_REOLINK_PASSWORD}@{FRIGATE_REOLINK_HOST}/Preview_01_sub
 
     back_camera:
       - rtsp://{FRIGATE_REOLINK_USER}:{FRIGATE_REOLINK_PASSWORD}@{FRIGATE_REOLINK_HOST}/Preview_02_main
-      # Opus copy of the AAC audio, for WebRTC in the browser
-      - ffmpeg:back_camera#audio=opus
+      # H.264 video and Opus audio, for WebRTC in the browser (the camera sends H.265, which many
+      # browsers and Android WebViews do not offer; go2rtc only transcodes when a client needs it)
+      - ffmpeg:back_camera#video=h264#audio=opus
 
     back_camera_sub:
       - rtsp://{FRIGATE_REOLINK_USER}:{FRIGATE_REOLINK_PASSWORD}@{FRIGATE_REOLINK_HOST}/Preview_02_sub
 
     side_camera:
       - rtsp://{FRIGATE_REOLINK_USER}:{FRIGATE_REOLINK_PASSWORD}@{FRIGATE_REOLINK_HOST}/Preview_03_main
-      # Opus copy of the AAC audio, for WebRTC in the browser
-      - ffmpeg:side_camera#audio=opus
+      # H.264 video and Opus audio, for WebRTC in the browser (the camera sends H.265, which many
+      # browsers and Android WebViews do not offer; go2rtc only transcodes when a client needs it)
+      - ffmpeg:side_camera#video=h264#audio=opus
 
     side_camera_sub:
       - rtsp://{FRIGATE_REOLINK_USER}:{FRIGATE_REOLINK_PASSWORD}@{FRIGATE_REOLINK_HOST}/Preview_03_sub
