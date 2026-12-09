@@ -29,7 +29,7 @@ spec:
             - port: "8095"
               protocol: TCP
     # music-assistant is also a LoadBalancer (10.10.69.205) for the players and the stream server:
-    # TCP 8095, 8097, 32500, 32501 and UDP 32410, 32412, 32413, 32414, 32500. Those connections come
+    # TCP 8095, 8097, 8927 (Sendspin), 32500, 32501 and UDP 32410, 32412, 32413, 32414, 32500. Those connections come
     # from devices on the home network (world) or another node forwarding them (remote-node, host),
     # so they are allowed from there on those ports only.
     - fromEntities:
@@ -41,6 +41,8 @@ spec:
             - port: "8095"
               protocol: TCP
             - port: "8097"
+              protocol: TCP
+            - port: "8927"
               protocol: TCP
             - port: "32500"
               protocol: TCP

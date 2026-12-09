@@ -88,6 +88,8 @@ spec:
             primary: true
           stream:
             port: 8097
+          sendspin:
+            port: 8927
           connect1:
             port: 32500
           connect2:
