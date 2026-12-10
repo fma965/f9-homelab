@@ -31,6 +31,7 @@ docker run --rm \
   -e SELF_UPDATE_STRATEGY=applier \
   -e GIT_ACCESS_TOKEN_FILE=/run/secrets/git_access_token \
   -e WEBHOOK_SECRET_FILE=/run/secrets/webhook_secret \
+  -e GIT_AUTH_DOMAINS="- domains: [github.com]" \
   -e SECRET_PROVIDER=1password \
   -e SECRET_PROVIDER_CONNECT_HOST="$SECRET_PROVIDER_CONNECT_HOST" \
   -e SECRET_PROVIDER_CONNECT_TOKEN_FILE=/run/secrets/connect_token \
