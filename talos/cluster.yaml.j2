@@ -58,6 +58,9 @@ links:
   - net0
   - net1
 bondMode: active-backup
+# Prefer net0 (the adapter): after a failover the bond returns to it as soon as it is healthy again.
+primary: net0
+primaryReselect: always
 # Detect failure by ARP, not only by link state: a link can stay up while the switch behind it is not forwarding.
 # A slave counts as up while ANY target answers (the gateway or a peer node), so the loss of one node or of the
 # gateway alone never takes the bond down.
