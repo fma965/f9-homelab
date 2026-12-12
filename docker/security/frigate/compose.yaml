@@ -11,7 +11,7 @@ services:
     # no Vega kernels, so its detector aborts in rocBLAS ("Illegal seek for GPU arch : gfx900").
     image: ghcr.io/garymathews/frigate:7836243-rocm-7.2.4@sha256:cddd86be91e69d9520a039131b469674bdff98077a9bb08497d4440408a70077
     restart: unless-stopped
-    shm_size: 256mb
+    shm_size: 512mb
     ulimits:
       nofile:
         soft: 65535
