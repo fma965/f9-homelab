@@ -36,8 +36,15 @@ refresh() {
 
 case "$*" in
 init)
-    git clone --quiet --depth 1 --filter=blob:none --sparse --branch main "$REPO_URL" "$SRC"
-    git -C "$SRC" sparse-checkout set docs
+    # Wait out an outage instead of crash-looping: a failed clone leaves a partial directory
+    # on the emptyDir, so wipe it before every attempt and keep retrying until GitHub is reachable
+    until rm -rf "$SRC" && {
+        git clone --quiet --depth 1 --filter=blob:none --sparse --branch main "$REPO_URL" "$SRC"
+        git -C "$SRC" sparse-checkout set docs
+    }; do
+        echo "Clone failed (no network?), retrying in 30s"
+        sleep 30
+    done
     build
     ;;
 watch)
