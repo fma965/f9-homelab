@@ -28,3 +28,10 @@ spec:
         - ports:
             - port: "22"
               protocol: TCP
+    # pi-sync pushes the offline copy of the docs to the emergency Pi over SSH after each change
+    - toFQDNs:
+        - matchName: pi.not.internal
+      toPorts:
+        - ports:
+            - port: "22"
+              protocol: TCP

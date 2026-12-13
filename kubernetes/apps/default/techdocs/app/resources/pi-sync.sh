@@ -1,0 +1,50 @@
+#!/bin/sh
+# Pushes an offline copy of the private technical docs to the emergency Pi whenever the docs repository
+# changes. Runs next to the builder and reads the clone it keeps in /work/repo. A failure here only logs:
+# the site itself is never affected. The Pi accepts one forced command that unpacks the archive and swaps
+# a symlink (see the Emergency Pi page in the private documentation).
+set -eu
+
+PI_HOST="${PI_HOST:-pi.not.internal}"
+PI_USER="${PI_USER:-wikisync}"
+SRC=/work/repo
+WORK=/tmp/offline
+STATE=/tmp/pushed-rev
+
+export HOME=/tmp
+export PYTHONDONTWRITEBYTECODE=1
+export NO_MKDOCS_2_WARNING=true
+
+# ssh refuses a group-readable key, and the Secret mount is group-readable via fsGroup, so use a copy
+install -m 600 /secrets/pi_sync_ed25519 /tmp/pi_sync_ed25519
+echo >> /tmp/pi_sync_ed25519
+pi_ssh() {
+    timeout 900 ssh -i /tmp/pi_sync_ed25519 -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 \
+        -o UserKnownHostsFile=/secrets/pi_known_hosts -o StrictHostKeyChecking=yes "$@"
+}
+
+push() {
+    rev=$(git -C "$SRC" rev-parse --short HEAD)
+    if [ "$rev" = "$(cat "$STATE" 2>/dev/null || true)" ]; then
+        return 0
+    fi
+    rm -rf "$WORK"
+    mkdir -p "$WORK"
+    # Build from a private copy so a refresh of the clone cannot change files mid-build. The Pi has no
+    # internet, so the offline copy is built without web fonts.
+    git clone --quiet "$SRC" "$WORK/src"
+    printf 'INHERIT: mkdocs.yml\ntheme:\n  font: false\n' > "$WORK/src/mkdocs.offline.yml"
+    mkdocs build --quiet --config-file "$WORK/src/mkdocs.offline.yml" --site-dir "$WORK/site"
+    test -f "$WORK/site/index.html"
+    tar -C "$WORK/site" -c . | pi_ssh "$PI_USER@$PI_HOST" receive
+    echo "$rev" > "$STATE"
+    rm -rf "$WORK"
+    echo "Pushed the offline docs at revision $rev to the Pi"
+}
+
+# Let the first build finish, then check every 5 minutes (the Pi may be off or unreachable for a while)
+sleep 120
+while true; do
+    push || echo "Push to the Pi failed (offline? firewall?), will retry"
+    sleep 300
+done
