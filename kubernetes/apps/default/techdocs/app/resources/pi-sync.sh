@@ -15,9 +15,16 @@ export HOME=/tmp
 export PYTHONDONTWRITEBYTECODE=1
 export NO_MKDOCS_2_WARNING=true
 
-# ssh refuses a group-readable key, and the Secret mount is group-readable via fsGroup, so use a copy
-install -m 600 /secrets/pi_sync_ed25519 /tmp/pi_sync_ed25519
-echo >> /tmp/pi_sync_ed25519
+# ssh refuses a group-readable key, and the Secret mount is group-readable via fsGroup, so write a copy.
+# 1Password can store a pasted key on one line with spaces for the line breaks, which ssh cannot read, so
+# take the base64 body out and lay the key out again (this also works for a key stored correctly).
+umask 077
+{
+    echo "-----BEGIN OPENSSH PRIVATE KEY-----"
+    sed 's/-----[A-Z ]*-----//g' /secrets/pi_sync_ed25519 | tr -d ' \r\n' | fold -w 70
+    echo
+    echo "-----END OPENSSH PRIVATE KEY-----"
+} > /tmp/pi_sync_ed25519
 pi_ssh() {
     timeout 900 ssh -i /tmp/pi_sync_ed25519 -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 \
         -o UserKnownHostsFile=/secrets/pi_known_hosts -o StrictHostKeyChecking=yes "$@"
