@@ -52,8 +52,8 @@ push() {
     echo "Pushed the offline docs at revision $rev to the Pi"
 }
 
-# Let the first build finish, then check every 5 minutes (the Pi may be off or unreachable for a while)
-sleep 120
+# The init container has already built the site and cloned the repository, so push straight away, then
+# check every 5 minutes (the Pi may be off or unreachable for a while)
 while true; do
     push || echo "Push to the Pi failed (offline? firewall?), will retry"
     sleep 300
