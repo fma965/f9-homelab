@@ -7,6 +7,7 @@ configMapGenerator:
     files:
       - ./resources/builder.sh
       - ./resources/nginx.conf
+      - ./resources/pi-sync.sh
 generatorOptions:
   disableNameSuffixHash: true
 resources:

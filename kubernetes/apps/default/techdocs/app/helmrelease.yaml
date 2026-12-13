@@ -73,6 +73,18 @@ spec:
                 memory: 512Mi
             securityContext: *securityContext
 
+          # Pushes an offline copy to the emergency Pi after each docs change; only logs on failure
+          pi-sync:
+            image: *builder
+            command: ["/bin/sh", "/config/pi-sync.sh"]
+            resources:
+              requests:
+                cpu: 10m
+                memory: 128Mi
+              limits:
+                memory: 512Mi
+            securityContext: *securityContext
+
     service:
       app:
         ports:
@@ -91,6 +103,9 @@ spec:
             refresh:
               - path: /config/builder.sh
                 subPath: builder.sh
+            pi-sync:
+              - path: /config/pi-sync.sh
+                subPath: pi-sync.sh
             app:
               - path: /etc/nginx/conf.d/default.conf
                 subPath: nginx.conf
@@ -103,6 +118,9 @@ spec:
               - path: /secrets
                 readOnly: true
             refresh:
+              - path: /secrets
+                readOnly: true
+            pi-sync:
               - path: /secrets
                 readOnly: true
       site:
@@ -124,6 +142,9 @@ spec:
               - path: /work
             refresh:
               - path: /work
+            pi-sync:
+              - path: /work
+                readOnly: true
       tmp:
         type: emptyDir
         advancedMounts:
@@ -131,6 +152,8 @@ spec:
             build:
               - path: /tmp
             refresh:
+              - path: /tmp
+            pi-sync:
               - path: /tmp
             app:
               - path: /tmp
