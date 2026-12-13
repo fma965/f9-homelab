@@ -32,11 +32,14 @@ push() {
     mkdir -p "$WORK"
     # Build from a private copy so a refresh of the clone cannot change files mid-build. The Pi has no
     # internet, so the offline copy is built without web fonts.
-    git clone --quiet "$SRC" "$WORK/src"
-    printf 'INHERIT: mkdocs.yml\ntheme:\n  font: false\n' > "$WORK/src/mkdocs.offline.yml"
-    mkdocs build --quiet --config-file "$WORK/src/mkdocs.offline.yml" --site-dir "$WORK/site"
-    test -f "$WORK/site/index.html"
-    tar -C "$WORK/site" -c . | pi_ssh "$PI_USER@$PI_HOST" receive
+    # push runs as `push || ...`, where `set -e` does not apply, so every step must fail the function itself
+    git clone --quiet "$SRC" "$WORK/src" || return 1
+    printf 'INHERIT: mkdocs.yml\ntheme:\n  font: false\n' > "$WORK/src/mkdocs.offline.yml" || return 1
+    mkdocs build --quiet --config-file "$WORK/src/mkdocs.offline.yml" --site-dir "$WORK/site" || return 1
+    test -f "$WORK/site/index.html" || return 1
+    # archive to a file first, so a failed build of the archive is never sent as a half-stream
+    tar -C "$WORK/site" -cf "$WORK/site.tar" . || return 1
+    pi_ssh "$PI_USER@$PI_HOST" receive < "$WORK/site.tar" || return 1
     echo "$rev" > "$STATE"
     rm -rf "$WORK"
     echo "Pushed the offline docs at revision $rev to the Pi"
