@@ -58,6 +58,10 @@ if ! ls page-*.tif >/dev/null 2>&1; then
   echo "No pages scanned"
   # The reason is the scanner's own error, for example "Document feeder jammed"
   reason=$(sed -n 's/^scanimage: sane_[a-z_]*: //p' scan.err | grep -v 'out of documents' | head -1)
+  # The scanner reports a page longer than the driver's 14 in (355.6 mm) limit as a jam too
+  case "$reason" in
+    *"feeder jammed"*) reason="$reason. Check for a jam, or a page longer than 14 in" ;;
+  esac
   notify "{\"event_type\":\"failed\",\"status\":\"failed\",\"pages\":0,\"reason\":\"${reason:-No pages scanned}\",\"time\":\"$(date -Iseconds)\"}"
   exit 0
 fi
