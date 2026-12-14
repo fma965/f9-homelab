@@ -60,7 +60,7 @@ if ! ls page-*.tif >/dev/null 2>&1; then
   reason=$(sed -n 's/^scanimage: sane_[a-z_]*: //p' scan.err | grep -v 'out of documents' | head -1)
   # The scanner reports a page longer than the driver's 14 in (355.6 mm) limit as a jam too
   case "$reason" in
-    *"feeder jammed"*) reason="Feeder jam, or the page is too long. Check nothing is stuck and the page is under 14 in (35 cm). Fold a long receipt and scan it in parts" ;;
+    *"feeder jammed"*) reason="Feeder jam, or the page is too long. Check nothing is stuck and the page is under 14 in (35 cm). Fold a long receipt." ;;
   esac
   notify "{\"event_type\":\"failed\",\"status\":\"failed\",\"pages\":0,\"reason\":\"${reason:-No pages scanned}\",\"time\":\"$(date -Iseconds)\"}"
   exit 0
