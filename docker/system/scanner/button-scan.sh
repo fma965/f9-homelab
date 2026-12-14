@@ -18,9 +18,15 @@ cd "$WORK" || exit 1
 # Tell Home Assistant how the press went (topic scanner/scan, JSON). Never lets a broker
 # problem fail the scan: the message is best effort.
 MQTT_HOST=${MQTT_HOST:-mosquitto.f9.casa}
-notify() {
+# pub TOPIC PAYLOAD [-r]: the retained topics hold the last result for the Home Assistant sensors.
+pub() {
   mosquitto_pub -h "$MQTT_HOST" -u "${MQTT_USERNAME:-}" -P "${MQTT_PASSWORD:-}" \
-    -t scanner/scan -q 1 -m "$1" >/dev/null 2>&1 || true
+    -t "$1" -q 1 -m "$2" ${3:+"$3"} >/dev/null 2>&1 || true
+}
+# notify JSON: the event (not retained, so a Home Assistant restart does not replay it) and the last result.
+notify() {
+  pub scanner/scan "$1"
+  pub scanner/state "$1" -r
 }
 
 DEVICE=$(scanimage -L 2>/dev/null | sed -n "s/^device .\(brother5:[^']*\).*/\1/p" | head -1)
@@ -45,7 +51,7 @@ if ! ls page-*.tif >/dev/null 2>&1; then
   echo "No pages scanned"
   # The reason is the scanner's own error, for example "Document feeder jammed"
   reason=$(sed -n 's/^scanimage: sane_[a-z_]*: //p' scan.err | grep -v 'out of documents' | head -1)
-  notify "{\"status\":\"failed\",\"pages\":0,\"reason\":\"${reason:-No pages scanned}\"}"
+  notify "{\"event_type\":\"failed\",\"status\":\"failed\",\"pages\":0,\"reason\":\"${reason:-No pages scanned}\",\"time\":\"$(date -Iseconds)\"}"
   exit 0
 fi
 
@@ -53,7 +59,7 @@ tifs=(page-*.tif)
 pages=${#tifs[@]}
 if ! convert page-*.tif -compress jpeg -quality 85 scan.pdf; then
   echo "PDF conversion failed"
-  notify '{"status":"failed","pages":'"$pages"',"reason":"The scan could not be turned into a PDF"}'
+  notify '{"event_type":"failed","status":"failed","pages":'"$pages"',"reason":"The scan could not be turned into a PDF","time":"'"$(date -Iseconds)"'"}'
   exit 0
 fi
 
@@ -62,4 +68,5 @@ name="scan-$(date +%Y-%m-%d-%H%M%S).pdf"
 mv scan.pdf "$OUT/.$name"
 mv "$OUT/.$name" "$OUT/$name"
 echo "$OUT/$name is created."
-notify '{"status":"ok","pages":'"$pages"',"file":"'"$name"'"}'
+pub scanner/last_file "$name" -r
+notify '{"event_type":"saved","status":"ok","pages":'"$pages"',"file":"'"$name"'","time":"'"$(date -Iseconds)"'"}'

@@ -10,7 +10,7 @@ services:
     networks:
       nasdocker:
         ipv4_address: 10.10.68.8
-    entrypoint: ["/opt/brother/scanner/brscan-skey/brscan-skey", "-f"]
+    entrypoint: ["/opt/scanner/entrypoint.sh"]
     environment:
       MQTT_HOST: "mosquitto.f9.casa"
       MQTT_PASSWORD: ${SCANNER_MQTT_PASSWORD}

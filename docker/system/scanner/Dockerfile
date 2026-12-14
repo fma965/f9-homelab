@@ -30,6 +30,10 @@ RUN bsdtar -xf /tmp/brscan-skey.rpm -C / \
     && apt-get purge -y libarchive-tools \
     && apt-get autoremove -y
 
+# Start-up wrapper: announces the scanner to Home Assistant, then runs the scan-key tool
+COPY entrypoint.sh /opt/scanner/entrypoint.sh
+RUN chmod +x /opt/scanner/entrypoint.sh
+
 # Every scan-key function (file, image, OCR, email) runs our own script
 COPY button-scan.sh /opt/brother/scanner/brscan-skey/script/scantofile.sh
 RUN cd /opt/brother/scanner/brscan-skey/script \
