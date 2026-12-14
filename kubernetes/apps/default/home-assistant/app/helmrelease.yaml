@@ -108,7 +108,7 @@ spec:
           matter-hub:
             image:
               repository: ghcr.io/riddix/home-assistant-matter-hub
-              tag: 2.1.0@sha256:423b77e0467b2a9f1ff21f3c4b4fb0a03aa6a2d0bc47a8d2e3c352ddfed1516b
+              tag: 2.1.1@sha256:eb094708432a0b1c0acb81954bca0214bbfb762ea0329f5d682c2c1edc910ab7
             env:
               HAMH_STORAGE_LOCATION: /config/matter-hub
               HAMH_HOME_ASSISTANT_URL: http://localhost:8123/
