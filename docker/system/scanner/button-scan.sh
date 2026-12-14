@@ -29,7 +29,14 @@ notify() {
   pub scanner/state "$1" -r
 }
 
-DEVICE=$(scanimage -L 2>/dev/null | sed -n "s/^device .\(brother5:[^']*\).*/\1/p" | head -1)
+# The scanner sleeps and drops off USB: the first lookup after a quiet spell finds nothing and wakes it,
+# so try a few times before falling back to the name brscan-skey gives.
+DEVICE=
+for _ in 1 2 3 4 5; do
+  DEVICE=$(scanimage -L 2>/dev/null | sed -n "s/^device .\(brother5:[^']*\).*/\1/p" | head -1)
+  [ -n "$DEVICE" ] && break
+  sleep 2
+done
 DEVICE=${DEVICE:-${1:-}}
 
 # scanimage exits non-zero once the feeder runs out of paper, which is expected
