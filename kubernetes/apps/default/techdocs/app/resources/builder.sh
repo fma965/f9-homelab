@@ -51,7 +51,7 @@ init)
     build
     ;;
 watch)
-    while sleep 300; do
+    while sleep 60; do
         refresh || echo "Refresh failed, keeping the current site"
     done
     ;;
