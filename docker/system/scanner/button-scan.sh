@@ -19,7 +19,8 @@ cd "$WORK" || exit 1
 # problem fail the scan: the message is best effort.
 MQTT_HOST=${MQTT_HOST:-mosquitto.f9.casa}
 notify() {
-  mosquitto_pub -h "$MQTT_HOST" -t scanner/scan -q 1 -m "$1" >/dev/null 2>&1 || true
+  mosquitto_pub -h "$MQTT_HOST" -u "${MQTT_USERNAME:-}" -P "${MQTT_PASSWORD:-}" \
+    -t scanner/scan -q 1 -m "$1" >/dev/null 2>&1 || true
 }
 
 DEVICE=$(scanimage -L 2>/dev/null | sed -n "s/^device .\(brother5:[^']*\).*/\1/p" | head -1)

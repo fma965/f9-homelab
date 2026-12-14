@@ -60,6 +60,9 @@ name: scanner
 working_dir: docker/system/scanner
 reference: refs/heads/main
 webhook_filter: "^refs/heads/main$"
+external_secrets:
+  SCANNER_MQTT_USERNAME: op://kubernetes/mosquitto/MQTT_USERNAME
+  SCANNER_MQTT_PASSWORD: op://kubernetes/mosquitto/MQTT_PASSWORD
 ---
 name: pbs
 working_dir: docker/system/pbs
