@@ -56,13 +56,14 @@ find . -name 'page-*.tif' -size -1k -delete
 
 if ! ls page-*.tif >/dev/null 2>&1; then
   echo "No pages scanned"
-  # The reason is the scanner's own error, for example "Document feeder jammed"
+  # Publish the scanner's own error as the reason, plus a stable code. Home Assistant owns the wording.
+  # The scanner reports a page longer than the driver's 14 in limit as a jam too, so both share a code.
   reason=$(sed -n 's/^scanimage: sane_[a-z_]*: //p' scan.err | grep -v 'out of documents' | head -1)
-  # The scanner reports a page longer than the driver's 14 in (355.6 mm) limit as a jam too
   case "$reason" in
-    *"feeder jammed"*) reason="Feeder jam, or the page is too long. Check nothing is stuck and the page is under 14 in (35 cm). Fold a long receipt." ;;
+    *"feeder jammed"*) code=feeder_jam ;;
+    *) code=no_pages ;;
   esac
-  notify "{\"event_type\":\"failed\",\"status\":\"failed\",\"pages\":0,\"reason\":\"${reason:-No pages scanned}\",\"time\":\"$(date -Iseconds)\"}"
+  notify "{\"event_type\":\"failed\",\"status\":\"failed\",\"code\":\"$code\",\"pages\":0,\"reason\":\"${reason:-No pages scanned}\",\"time\":\"$(date -Iseconds)\"}"
   exit 0
 fi
 
@@ -70,7 +71,7 @@ tifs=(page-*.tif)
 pages=${#tifs[@]}
 if ! convert page-*.tif -compress jpeg -quality 85 scan.pdf; then
   echo "PDF conversion failed"
-  notify '{"event_type":"failed","status":"failed","pages":'"$pages"',"reason":"The scan could not be turned into a PDF","time":"'"$(date -Iseconds)"'"}'
+  notify '{"event_type":"failed","status":"failed","code":"pdf_failed","pages":'"$pages"',"reason":"PDF conversion failed","time":"'"$(date -Iseconds)"'"}'
   exit 0
 fi
 
