@@ -3,10 +3,11 @@ FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af6
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-# scanimage (SANE), ImageMagick for the PDF, libusb-0.1 for the scan-key tool.
+# scanimage (SANE), ImageMagick for the PDF, libusb-0.1 for the scan-key tool, mosquitto-clients to tell
+# Home Assistant how a button press went.
 # bsdtar is only needed to unpack the scan-key .rpm (Brother ships no .deb for it).
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends sane-utils imagemagick libusb-0.1-4 libarchive-tools \
+    && apt-get install -y --no-install-recommends sane-utils imagemagick libusb-0.1-4 mosquitto-clients libarchive-tools \
     && rm -rf /var/lib/apt/lists/* \
     # Debian's ImageMagick policy blocks writing PDFs
     && sed -i 's|rights="none" pattern="PDF"|rights="read\|write" pattern="PDF"|' /etc/ImageMagick-*/policy.xml

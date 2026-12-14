@@ -12,6 +12,7 @@ services:
         ipv4_address: 10.10.68.8
     entrypoint: ["/opt/brother/scanner/brscan-skey/brscan-skey", "-f"]
     environment:
+      MQTT_HOST: "mosquitto.f9.casa"
       TZ: "Europe/London"
     privileged: true
     restart: "unless-stopped"
