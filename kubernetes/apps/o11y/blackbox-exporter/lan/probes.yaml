@@ -22,6 +22,7 @@ spec:
         - ups.not.internal
         - garage-camera.not.internal
         - garage-door.not.internal
+        - pi.not.internal
   metricRelabelings:
     - targetLabel: service
       replacement: blackbox-exporter-lan
