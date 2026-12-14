@@ -61,7 +61,7 @@ spec:
                 memory: 128Mi
             securityContext: *securityContext
 
-          # Pulls the private docs repo every 5 minutes and rebuilds when it changes
+          # Pulls the private docs repo every minute and rebuilds when it changes
           refresh:
             image: *builder
             command: ["/bin/sh", "/config/builder.sh", "watch"]
