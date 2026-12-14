@@ -2,7 +2,7 @@
 # change ./config/config.yml:/config/config.yml:ro to ./config/config.yml:/config/config.yml:rw
 mqtt:
   enabled: true
-  host: 10.10.69.203
+  host: mosquitto.f9.casa
   port: 1883
   topic_prefix: frigate
   user: "{FRIGATE_MQTT_USERNAME}"
