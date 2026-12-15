@@ -2,6 +2,7 @@ services:
   immich-machine-learning:
     container_name: immich_machine_learning
     hostname: immich-machine-learning
+    restart: unless-stopped
     mac_address: f2:f9:00:00:68:03
     networks:
       nasdocker:
