@@ -17,7 +17,7 @@ spec:
         - name: apcups
           module:
             - apcups
-          target: ups.not.internal
+          target: ups.mgmt.internal
           auth:
             - public_v2
       path: /snmp
