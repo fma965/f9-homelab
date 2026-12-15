@@ -54,9 +54,9 @@ spec:
     # plus the Kubernetes widget's API server calls. Replies are already allowed in above.
     - toEntities:
         - cluster
-    # The NanoKVM's site monitor (`kvm.not.internal`): the device's web UI on the NoT network.
+    # The NanoKVM's site monitor (`kvm.mgmt.internal`): the device's web UI on the Management network.
     - toCIDR:
-        - 10.10.30.2/32
+        - 10.10.1.2/32
       toPorts:
         - ports:
             - port: "80"

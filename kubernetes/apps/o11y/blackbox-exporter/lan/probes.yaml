@@ -14,7 +14,7 @@ spec:
         - nas.homelab.internal
         - zigbee-controller.not.internal
         - doorbell.not.internal
-        - kvm.not.internal
+        - kvm.mgmt.internal
         - nvr.not.internal
         - k8s-01.internal
         - k8s-02.internal
