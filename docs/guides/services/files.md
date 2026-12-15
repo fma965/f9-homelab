@@ -1,6 +1,6 @@
 # Your files (home folder)
 
-**Address:** `\\nas.main.internal\Home` on Windows, or `smb://nas.main.internal/Home` on Mac, Linux and phones
+**Address:** `\\nas.internal\Home` on Windows, or `smb://nas.internal/Home` on Mac, Linux and phones
 
 **Works:** at home only, on the house Wi-Fi or plugged in at home.
 
@@ -12,28 +12,28 @@ Your folder is yours. Everyone's folder name shows in the list, but you can only
 
 === "Windows"
     1. Open **File Explorer**.
-    2. Click the address bar, type `\\nas.main.internal\Home` and press Enter.
+    2. Click the address bar, type `\\nas.internal\Home` and press Enter.
     3. Sign in when asked, then open the folder with your name.
 
     To keep it as a drive, right-click **This PC**, choose **Map network drive** and use the same address.
 
 === "Mac"
     1. In **Finder**, choose **Go**, then **Connect to Server** (or press ⌘K).
-    2. Enter `smb://nas.main.internal/Home` and click **Connect**.
+    2. Enter `smb://nas.internal/Home` and click **Connect**.
     3. Sign in when asked, then open the folder with your name.
 
 === "Linux"
     1. In your file manager, choose **Other Locations**.
-    2. Under **Connect to Server**, enter `smb://nas.main.internal/Home`.
+    2. Under **Connect to Server**, enter `smb://nas.internal/Home`.
     3. Sign in when asked, then open the folder with your name.
 
 === "iPhone / iPad"
     1. Open the **Files** app, tap the **three dots**, then **Connect to Server**.
-    2. Enter `smb://nas.main.internal/Home` and tap **Connect**.
+    2. Enter `smb://nas.internal/Home` and tap **Connect**.
     3. Sign in when asked, then open the folder with your name.
 
 === "Android"
-    Android's built-in Files app can't connect to network drives. Use a file manager app that supports **network storage (SMB)**, and add the server `nas.main.internal` with the share name `Home`.
+    Android's built-in Files app can't connect to network drives. Use a file manager app that supports **network storage (SMB)**, and add the server `nas.internal` with the share name `Home`.
 
 ## Signing in
 
