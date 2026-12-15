@@ -11,6 +11,15 @@ spec:
   interval: 1h
   values:
     fullnameOverride: *app
+    extraArgs:
+      # The chart's own modules (apcups), then the UPS login from the secret below.
+      - --config.file=/etc/snmp_exporter/snmp.yml
+      - --config.file=/run/secrets/snmp-exporter/auth.yml
+    extraSecretMounts:
+      - name: auth
+        mountPath: /run/secrets/snmp-exporter
+        secretName: snmp-exporter-auth
+        readOnly: true
     serviceMonitor:
       enabled: true
       params:
@@ -19,7 +28,7 @@ spec:
             - apcups
           target: ups.mgmt.internal
           auth:
-            - public_v2
+            - ups_v2
       path: /snmp
       scrapeTimeout: 10s
       relabelings:
