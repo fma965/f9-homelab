@@ -25,7 +25,7 @@
         icon: mdi-remote-desktop
         href: https://kvm.f9.casa
         description: "Remote screen and keyboard for the server (admin)"
-        siteMonitor: http://kvm.not.internal
+        siteMonitor: http://kvm.mgmt.internal
     - Tdarr:
         icon: tdarr
         href: https://tdarr.f9.casa

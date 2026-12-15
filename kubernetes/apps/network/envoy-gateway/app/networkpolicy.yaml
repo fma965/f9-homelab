@@ -20,9 +20,9 @@ spec:
     # server). This also covers kube-dns.
     - toEntities:
         - cluster
-    # The NanoKVM route (nanokvm in envoy-gateway/config): the device's web UI on the NoT network.
+    # The NanoKVM route (nanokvm in envoy-gateway/config): the device's web UI on the Management network.
     - toCIDR:
-        - 10.10.30.2/32
+        - 10.10.1.2/32
       toPorts:
         - ports:
             - port: "80"
