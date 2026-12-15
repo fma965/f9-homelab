@@ -22,7 +22,7 @@ The **Works** column says where each one opens: **Anywhere** means at home or aw
 | SABnzbd | <https://sabnzbd.f9.casa> | Usenet downloads (limited access) | Home only | F9 login |
 | qBittorrent | <https://torrents.f9.casa> | Torrent downloads (limited access) | Home only | F9 login |
 | Debt Manager | <https://debtmanager.f9.casa> | Money owed and payments | Anywhere | Discord |
-| Your files | `smb://nas.trusted.internal/Home` | Your personal network folder | Home only | Its own password (see below) |
+| Your files | `smb://nas.internal/Home` | Your personal network folder | Home only | Its own password (see below) |
 | Stream overlays | <https://overlays.f9.casa> | OBS overlays | Anywhere | None |
 | Status page | <https://status.f9.casa> | Is everything up? | Anywhere | None |
 
