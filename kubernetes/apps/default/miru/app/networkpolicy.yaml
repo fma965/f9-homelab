@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cilium.io/ciliumnetworkpolicy_v2.json
 # Miru (media server monitor, internal, own login and Pocket ID sign-in). Written from the manifests and Miru's
 # documentation, not from a run: check Hubble for `Policy denied DROPPED` after the first deploy (M15).
-# Egress: DNS (allow-dns), the external gateway (Pocket ID at id.f9.casa, through the profile label), and Silo and
-# Tracearr (the history import) below. Telemetry is switched off, so it needs no internet.
+# Egress: DNS (allow-dns), the external gateway (Pocket ID at id.f9.casa, through the profile label) and Silo
+# below. Telemetry is switched off, so it needs no internet.
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
@@ -29,16 +29,13 @@ spec:
         - matchLabels:
             io.kubernetes.pod.namespace: network
             gateway.envoyproxy.io/owning-gateway-name: envoy-internal
-    # Replies to Miru's own connections to Silo and Tracearr, which go through Services (same reason, no port).
+    # Replies to Miru's own connections to Silo, which go through a Service (same reason, no port).
     - fromEndpoints:
         - matchLabels:
             io.kubernetes.pod.namespace: default
             app.kubernetes.io/name: silo
-        - matchLabels:
-            io.kubernetes.pod.namespace: default
-            app.kubernetes.io/name: tracearr
   egress:
-    # Silo, added in Miru as http://silo.default.svc.cluster.local:8080, and Tracearr (3000) for the history import.
+    # Silo, added in Miru as http://silo.default.svc.cluster.local:8080.
     - toEndpoints:
         - matchLabels:
             io.kubernetes.pod.namespace: default
@@ -46,12 +43,4 @@ spec:
       toPorts:
         - ports:
             - port: "8080"
-              protocol: TCP
-    - toEndpoints:
-        - matchLabels:
-            io.kubernetes.pod.namespace: default
-            app.kubernetes.io/name: tracearr
-      toPorts:
-        - ports:
-            - port: "3000"
               protocol: TCP

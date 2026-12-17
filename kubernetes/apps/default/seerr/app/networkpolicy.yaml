@@ -20,15 +20,6 @@ spec:
         - ports:
             - port: "80"
               protocol: TCP
-    # Tracearr reads request data from Seerr's API (seerr.default.svc:80).
-    - fromEndpoints:
-        - matchLabels:
-            io.kubernetes.pod.namespace: default
-            app.kubernetes.io/name: tracearr
-      toPorts:
-        - ports:
-            - port: "80"
-              protocol: TCP
     # Silo reads and makes requests through Seerr's API (seerr.default.svc:80).
     - fromEndpoints:
         - matchLabels:
