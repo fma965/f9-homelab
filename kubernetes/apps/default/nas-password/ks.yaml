@@ -18,7 +18,7 @@ spec:
   postBuild:
     substitute:
       APP: *app
-      OIDC_DESCRIPTION: Reset your password for the File Server (SMB), Jellyfin and Seerr
+      OIDC_DESCRIPTION: Reset your password for the File Server (SMB)
       OIDC_GROUP: home
       OIDC_HOST: reset.f9.casa
       OIDC_ICON: truenas

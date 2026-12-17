@@ -40,7 +40,7 @@ Your network folder on the house file server (TrueNAS, see [Your files](../servi
 
 - A passkey does not work there.
 - Changing your F9 login never changes the file server password.
-- To set or reset the file server password, use [Reset Password](https://reset.f9.casa) (see [Your files](../services/files.md#set-or-reset-your-password)). It sets the same password for your Jellyfin and Seerr accounts too.
+- To set or reset the file server password, use [Reset Password](https://reset.f9.casa) (see [Your files](../services/files.md#set-or-reset-your-password)).
 
 ## Lost your phone or passkey?
 
