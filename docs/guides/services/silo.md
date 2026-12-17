@@ -23,6 +23,19 @@ The website works anywhere, but a dedicated app is nicer on a TV or phone. **The
 | The official Silo app (TV and mobile) | <https://silo.f9.casa> |
 | A Jellyfin-compatible app: Wholphin, Swiftfin, Streamyfin or the Jellyfin app | <https://jellyfin.f9.casa> |
 
+### Get the official Silo app
+
+| Device | Where to get it |
+| ------ | --------------- |
+| iPhone and iPad | [Silo on the App Store](https://apps.apple.com/app/silo-media-player/id6784878771) |
+| Apple TV | [Silo on the App Store](https://apps.apple.com/app/silo-media-player/id6784878771) (the same listing) |
+| Android phone | Test build, not in the Play Store yet: [download the APK](https://github.com/Silo-Server/silo-android/releases/download/beta-latest/silo-android-latest-beta.apk) |
+| Android TV and Google TV | Test build, not in the Play Store yet: [download the APK](https://github.com/Silo-Server/silo-android/releases/download/beta-latest/silo-android-tv-latest-beta.apk), or install **Downloader by AFTVnews** on the TV and enter the code `6033910` |
+| Roku | Not in the Roku Channel Store yet: [test builds](https://github.com/Silo-Server/silo-roku/releases) can be sideloaded (needs a Roku in developer mode) |
+| Any browser | <https://silo.f9.casa> |
+
+The Android and Roku apps are early test builds, so expect some rough edges. If you want the more settled option on those devices, use a Jellyfin-compatible app instead (below).
+
 Third-party Jellyfin clients connect through Silo's Jellyfin-compatible endpoint, which is the second address. Don't use `silo.f9.casa` in a Jellyfin app, or `jellyfin.f9.casa` in the Silo app.
 
 ### Signing in on the apps
