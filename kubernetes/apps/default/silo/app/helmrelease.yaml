@@ -36,8 +36,25 @@ spec:
               PORT: &port 8080
               JF_PORT: &compatPort 8096
               HOME: /tmp
+              # Shared Postgres cluster: Silo must not tune it with ALTER SYSTEM.
+              POSTGRES_TUNE: "off"
+              # Jellyfin apps are told to use this address (the compatible route).
+              SILO_JELLYFIN_PUBLIC_URL: https://jellyfin.f9.casa
+              # Local-network discovery does nothing inside a cluster.
+              SILO_LAN_DISCOVERY: "false"
+              SILO_LOG_FORMAT: json
               SILO_PLUGIN_CACHE_DIR: /tmp/silo-plugins
               SILO_PUBLIC_URL: https://silo.f9.casa
+              SILO_SERVER_NAME: F9
+              # Public server: no self sign-up.
+              SILO_SIGNUP_ENABLED: "false"
+              # Mail through the cluster's SMTP relay (no TLS, no login: the relay adds its own).
+              SILO_SMTP_ENABLED: "true"
+              SILO_SMTP_FROM_ADDRESS: silo@f9.casa
+              SILO_SMTP_FROM_NAME: Silo
+              SILO_SMTP_HOST: smtp-relay.network.svc.cluster.local
+              SILO_SMTP_PORT: "25"
+              SILO_SMTP_SECURITY: none
             envFrom: *envFrom
             probes:
               liveness:
@@ -80,6 +97,7 @@ spec:
         egress.cilium.io/dragonfly: "true"
         egress.cilium.io/gateway-external: "true"
         egress.cilium.io/postgres: "true"
+        egress.cilium.io/smtp-relay: "true"
         egress.cilium.io/web: "true"
       resourceClaims:
         - name: gpu
