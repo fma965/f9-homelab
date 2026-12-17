@@ -1,0 +1,165 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app silo
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: silo
+  values:
+    controllers:
+      silo:
+        labels:
+          postgres: "true"
+        annotations:
+          reloader.stakater.com/auto: "true"
+        initContainers:
+          init-db:
+            image:
+              repository: ghcr.io/home-operations/postgres-init
+              tag: 18.7.0@sha256:6d4cfa4b8d343eb6fa0de8dd9ec416a2007f346bb631fc8e246e1f39eee6c4aa
+            envFrom: &envFrom
+              - secretRef:
+                  name: silo-secret
+        containers:
+          app:
+            image:
+              repository: ghcr.io/silo-server/silo-server
+              tag: build-3532@sha256:f61c7dfaab2a43cd39a1eecaa5f50bfb1310a44395c22744ed885d7054981723
+            command:
+              - silo
+            env:
+              TZ: Europe/London
+              PORT: &port 8080
+              JF_PORT: &compatPort 8096
+              HOME: /tmp
+              SILO_PLUGIN_CACHE_DIR: /tmp/silo-plugins
+              SILO_PUBLIC_URL: https://silo.f9.casa
+            envFrom: *envFrom
+            probes:
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/v1/health
+                    port: *port
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/v1/ready
+                    port: *port
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /api/v1/health
+                    port: *port
+                  periodSeconds: 10
+                  failureThreshold: 60
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: { drop: ["ALL"] }
+            resources:
+              claims:
+                - name: gpu
+              requests:
+                cpu: 100m
+                memory: 2Gi
+              limits:
+                memory: 6Gi
+    defaultPodOptions:
+      labels:
+        egress.cilium.io/dragonfly: "true"
+        egress.cilium.io/gateway-external: "true"
+        egress.cilium.io/postgres: "true"
+        egress.cilium.io/web: "true"
+      resourceClaims:
+        - name: gpu
+          resourceClaimTemplateName: silo-gpu
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+    service:
+      app:
+        ports:
+          http:
+            port: *port
+          compat:
+            port: *compatPort
+    route:
+      app:
+        annotations:
+          gatus.home-operations.com/endpoint: |-
+            conditions: ["[STATUS] == any(200,401)"]
+            group: media
+          gethomepage.dev/enabled: "true"
+          gethomepage.dev/group: Media Service
+          gethomepage.dev/name: Silo
+          gethomepage.dev/icon: mdi-filmstrip
+          gethomepage.dev/description: "Stream movies and TV shows"
+        hostnames: ["{{ .Release.Name }}.f9.casa"]
+        parentRefs:
+          - name: envoy-external
+            namespace: network
+        rules:
+          - backendRefs:
+              - name: *app
+                port: *port
+            timeouts:
+              backendRequest: 3600s
+      compat:
+        annotations:
+          gatus.home-operations.com/endpoint: |-
+            conditions: ["[STATUS] == any(200,401)"]
+            group: media
+        hostnames: ["{{ .Release.Name }}-compat.f9.casa"]
+        parentRefs:
+          - name: envoy-external
+            namespace: network
+        rules:
+          - backendRefs:
+              - name: *app
+                port: *compatPort
+            timeouts:
+              backendRequest: 3600s
+    persistence:
+      initdb:
+        type: configMap
+        name: silo-initdb
+        advancedMounts:
+          silo:
+            init-db:
+              - path: /initdb
+      config:
+        existingClaim: "{{ .Release.Name }}"
+        globalMounts:
+          - path: /config/silo
+      media:
+        type: nfs
+        server: nas.homelab.internal
+        path: /mnt/Media/Library
+        globalMounts:
+          - path: /mnt/media
+            readOnly: true
+      media2:
+        type: nfs
+        server: nas.homelab.internal
+        path: /mnt/Vault/Media
+        globalMounts:
+          - path: /mnt/media2
+            readOnly: true
+      tmpfs:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
