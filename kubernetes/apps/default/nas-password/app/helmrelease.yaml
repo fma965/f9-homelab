@@ -30,8 +30,6 @@ spec:
               APP_NAME: Password Reset Procedure
               COOLDOWN_SECONDS: "600"
               HELP_URL: https://help.f9.casa/services/files/
-              # Also set the same password on the matching Jellyfin account (it needs JELLYFIN_API_KEY in the Secret).
-              JELLYFIN_URL: http://jellyfin.default.svc.cluster.local:8096
               MAX_AUTH_AGE_SECONDS: "300"
               PORT: &port 8080
               TRUENAS_INSECURE: "true" # the NAS has a self-signed certificate; this pod can only reach the NAS
@@ -75,7 +73,7 @@ spec:
           gethomepage.dev/enabled: "true"
           gethomepage.dev/group: Home
           gethomepage.dev/name: Reset Password
-          gethomepage.dev/description: "Reset your File Server, Jellyfin and Seerr password"
+          gethomepage.dev/description: "Reset your File Server password"
           gethomepage.dev/icon: truenas
         hostnames:
           - reset.f9.casa

@@ -50,8 +50,6 @@ If you don't have a password yet, or you've forgotten it, you can set a new one 
 2. Either **choose a password** (at least 14 characters, using at least three of lower case, upper case, numbers and symbols, and not a common password or your name), or press **Set Random Password** and save the one it shows. A random password is shown **once**, so put it in your password manager straight away.
 3. Use the new password the next time your computer or phone asks.
 
-The same password is also set for your **Jellyfin** and **Seerr** accounts, so they all stay in step.
-
 If the page says it isn't available for your account, ask Scott.
 ## Backups
 
