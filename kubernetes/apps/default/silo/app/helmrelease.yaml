@@ -37,6 +37,7 @@ spec:
               JF_PORT: &compatPort 8096
               HOME: /tmp
               SILO_PLUGIN_CACHE_DIR: /tmp/silo-plugins
+              SILO_PUBLIC_URL: https://silo.f9.casa
             envFrom: *envFrom
             probes:
               liveness:
@@ -77,6 +78,7 @@ spec:
     defaultPodOptions:
       labels:
         egress.cilium.io/dragonfly: "true"
+        egress.cilium.io/gateway-external: "true"
         egress.cilium.io/postgres: "true"
         egress.cilium.io/web: "true"
       resourceClaims:

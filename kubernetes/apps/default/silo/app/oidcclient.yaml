@@ -1,0 +1,24 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/aclerici38/pocket-id-operator/main/dist/schemas/pocketidoidcclient_v1alpha1.json
+# The Pocket ID client for Silo's own OIDC sign-in (an `auth_provider` plugin set up in Silo's admin settings, not an
+# environment variable). The operator writes the Secret `silo-oidc-credentials` (`client_id`, `client_secret`); enter them
+# in the plugin's settings with the issuer https://id.f9.casa and the callback mode `stable`, whose redirect URI is the one
+# below. Only people in `admins` or `home` can sign in through it.
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  name: silo
+spec:
+  allowedUserGroups:
+    - groupName: admins
+    - groupName: home
+  callbackUrls:
+    - https://silo.f9.casa/api/v2/auth/oauth/callback
+  clientID: silo
+  description: Films and TV
+  launchUrl: https://silo.f9.casa/
+  logo:
+    darkLogoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/pocket-id.webp
+    logoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/pocket-id.webp
+  name: Silo
+  skipConsent: true

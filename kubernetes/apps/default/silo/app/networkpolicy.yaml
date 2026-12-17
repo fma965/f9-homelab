@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cilium.io/ciliumnetworkpolicy_v2.json
-# Silo (media server, public, own logins). Allow-list from the manifests only: not yet checked against Hubble
-# (M15). Probes come from the local node, which Cilium always allows. Egress (M15): DNS, Postgres, Dragonfly
+# Silo (media server, public, own logins and Pocket ID sign-in). Allow-list from the manifests only: not yet checked against Hubble
+# (M15). Probes come from the local node, which Cilium always allows. Egress (M15): DNS, Postgres, Dragonfly,
+# the external gateway (Pocket ID at id.f9.casa)
 # and the public web (80/443) through the profile labels; the media is an NFS mount done by the node, so it
 # needs no rule. Once Hubble shows which hosts Silo and its plugins really call, replace the `web` label with
 # a `toFQDNs` list here.
@@ -23,3 +24,13 @@ spec:
               protocol: TCP
             - port: "8096"
               protocol: TCP
+    # The sign-in plugin calls id.f9.casa (Pocket ID), which resolves to the gateway, so the gateway pods reply
+    # from their own listener port to this pod's ephemeral port; the reply is evaluated as new traffic. No port
+    # can be listed.
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: network
+            gateway.envoyproxy.io/owning-gateway-name: envoy-external
+        - matchLabels:
+            io.kubernetes.pod.namespace: network
+            gateway.envoyproxy.io/owning-gateway-name: envoy-internal

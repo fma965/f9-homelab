@@ -7,6 +7,7 @@ resources:
   - ./helmrelease.yaml
   - ./networkpolicy.yaml
   - ./ocirepository.yaml
+  - ./oidcclient.yaml
 configMapGenerator:
   - name: silo-initdb
     files:
