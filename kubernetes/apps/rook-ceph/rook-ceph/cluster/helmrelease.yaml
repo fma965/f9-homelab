@@ -46,8 +46,10 @@ spec:
           requireMsgr2: true
       security:
         # CVE-2025-30156: rotate every CephX key to aes256k (Ceph 20.2.4+, nodes run kernel 7.0+, ceph-csi 3.17.1+).
-        # allowedCiphers is added later, only once `ceph auth dump-keys` shows no aes key is left.
+        # allowedCiphers: only aes256k, added once no aes key was left (every key checked on 17 Dec 2026).
         cephx:
+          allowedCiphers:
+            - aes256k
           daemon:
             keyRotationPolicy: KeyGeneration
             keyGeneration: 3
