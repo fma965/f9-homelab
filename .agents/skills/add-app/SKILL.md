@@ -12,7 +12,7 @@ Scaffolds `kubernetes/apps/<namespace>/<app>/` with a Flux Kustomization (`ks.ya
 | `kubernetes/apps/default/help`     | Stateless app, multiple containers, config from a ConfigMap, public route behind `oidc`       |
 | `kubernetes/apps/default/zipline`  | Postgres (`init-db`), ExternalSecret, NFS media with `zeroscaler`, OIDC login, network policy |
 | `kubernetes/apps/default/jellyfin` | kopiur-backed persistence, GPU component, dependencies                                        |
-| `kubernetes/apps/default/seerr`    | Small app with an ExternalSecret and a network policy                                         |
+| `kubernetes/apps/default/homebox`  | Small app with an ExternalSecret and a network policy                                         |
 | `kubernetes/apps/ai/grafana-mcp`   | MCP server: an ordinary app behind Agent Gateway (route and keys are in `ai/agentgateway`)    |
 
 ## Step 1: Gather details
@@ -295,14 +295,14 @@ Add `./<app>/ks.yaml` to `kubernetes/apps/<namespace>/kustomization.yaml` `resou
 
 ## Step 4: Network policy
 
-Add `networkpolicy.yaml` for any app that is routed or reachable from other pods. Copy zipline's (an app with a database and OIDC) or seerr's, and read the network-policy bullet in `AGENTS.md`. Minimum for a routed app:
+Add `networkpolicy.yaml` for any app that is routed or reachable from other pods. Copy zipline's (an app with a database and OIDC) or homebox's, and read the network-policy bullet in `AGENTS.md`. Minimum for a routed app:
 
 - ingress from the gateway pods (`envoy-external` or `envoy-internal`, namespace `network`) on the container port;
 - the pods it calls through Services (`kube-dns`, `postgres18` in `database`, `dragonfly`, other apps), because the replies come back as "new" traffic to the pod, or `fromEntities: cluster` on `32768`-`60999` for an app that calls many Services;
 - the specific in-cluster callers (Homepage widget, Home Assistant, Prometheus, ...);
 - for an app that does OIDC against `id.f9.casa`, the gateway pods on any port (their replies come from the listener port).
 
-For a public app or one that holds credentials, also add `egress` (see the network-policy bullet in `AGENTS.md`): `kube-dns` on 53 with the `dns` proxy rule, each in-cluster target (`toEndpoints`) **and the same target under `ingress`**, off-cluster addresses with `toCIDR`, internet hosts with `toFQDNs` on 443. Copy zipline's (no internet) or seerr's (named hosts).
+For a public app or one that holds credentials, also add `egress` (see the network-policy bullet in `AGENTS.md`): `kube-dns` on 53 with the `dns` proxy rule, each in-cluster target (`toEndpoints`) **and the same target under `ingress`**, off-cluster addresses with `toCIDR`, internet hosts with `toFQDNs` on 443. Copy zipline's (no internet) or homebox's (named hosts).
 
 A `LoadBalancer`, hostNetwork or Multus-attached app needs thought: Cilium does not see the Multus interfaces. The server-side dry run (`kubectl apply --dry-run=server -f networkpolicy.yaml`) validates the manifest; the real test is after merge, with Hubble (`Policy denied DROPPED`).
 

@@ -8,7 +8,7 @@ You don't need to know anything technical. Pick what you want to do below.
 | I want to...                                | Go to                                          |
 | ------------------------------------------- | ---------------------------------------------- |
 | Watch a film or TV show                     | [Silo](services/silo.md)                       |
-| Request a film or show that isn't there yet | [Requesting media](services/seerr.md)          |
+| Request a film or show that isn't there yet | [Requesting media](services/silo.md#cant-find-something) |
 | Play music on the speakers                  | [Music](services/music.md)                     |
 | Back up or look at photos and videos        | [Photos (Immich)](services/immich.md)          |
 | Send someone a file or screenshot link      | [Zipline](services/zipline.md)                 |

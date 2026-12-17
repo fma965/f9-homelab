@@ -21,4 +21,4 @@ qBittorrent is the torrent downloader. Like SABnzbd, it is mostly used automatic
 ## Please
 
 - Don't delete downloads or change settings unless Scott asked you to. Seeding after a download finishes is intentional.
-- Request things through [Seerr](seerr.md) instead of adding torrents by hand.
+- Request things in [Silo](silo.md#cant-find-something) instead of adding torrents by hand.
