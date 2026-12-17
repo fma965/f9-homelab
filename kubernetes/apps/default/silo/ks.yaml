@@ -16,6 +16,8 @@ spec:
       namespace: database
     - name: intel-gpu-resource-driver
       namespace: kube-system
+    - name: silo-meilisearch
+      namespace: default
   interval: 1h
   path: ./kubernetes/apps/default/silo/app
   postBuild:

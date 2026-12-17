@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cilium.io/ciliumnetworkpolicy_v2.json
+# Silo's search index (in-cluster only, no route). The master key is the only login, so only Silo may connect
+# (7700). Meilisearch makes no outbound connection (analytics off), so there is no egress rule: DNS comes from
+# the cluster-wide allow-dns. Written from the manifests, not a run: check Hubble for `Policy denied DROPPED` after
+# the first deploy (M15).
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: silo-meilisearch
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: silo-meilisearch
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: default
+            app.kubernetes.io/name: silo
+      toPorts:
+        - ports:
+            - port: "7700"
+              protocol: TCP

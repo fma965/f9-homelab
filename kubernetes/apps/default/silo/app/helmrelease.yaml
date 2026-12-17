@@ -43,8 +43,12 @@ spec:
               # Local-network discovery does nothing inside a cluster.
               SILO_LAN_DISCOVERY: "false"
               SILO_LOG_FORMAT: json
+              # Typo-tolerant search. These three replace the search settings in the admin page on every start. Search
+              # sessions use the Redis in REDIS_URL. The key is SILO_MEILISEARCH_API_KEY in the secret.
+              SILO_MEILISEARCH_URL: http://silo-meilisearch.default.svc.cluster.local:7700
               SILO_PLUGIN_CACHE_DIR: /tmp/silo-plugins
               SILO_PUBLIC_URL: https://silo.f9.casa
+              SILO_SEARCH_PROVIDER: meilisearch
               SILO_SERVER_NAME: F9
               # Public server: no self sign-up.
               SILO_SIGNUP_ENABLED: "false"
