@@ -35,7 +35,7 @@ From the metadata and the file list, note per PR:
 
 A PR is **trivially safe** only if it is a digest-only refresh with an unchanged repository and tag, CI is green, and nothing in step 5 applies. Everything else gets evidence:
 
-- **Render it.** `flate diff all --path ./kubernetes/apps --base "$(git merge-base origin/main <head>)"` and `flate test all --path ./kubernetes/apps` (against `origin/main` the diff shows `main`'s newer commits as reverted). Read the actual output; a green CI check is not a render. Search `talos/` and `docker/` too when the dependency can appear there. If it cannot run, the rendered impact is **unverified**, never "safe".
+- **Rendered impact.** CI already runs `flate test all` on every PR: read its result with `gh pr checks <n>` and never run `flate test` locally. Do not run `flate diff` locally by default either, because it is CPU-heavy and never across many PRs: `gh pr diff <n>` shows the change for digest, tag and chart-tag bumps. Run it for one PR at a time, sequentially and under `nice`, only when the file diff cannot show the fan-out (a shared component or an `app-template` change), and say that you did. Otherwise the rendered impact is **unverified**, never "safe". Search `talos/` and `docker/` too when the dependency can appear there.
 - **Upstream evidence** for charts and images, per the renovate-review skill: release notes, `crane config` on old and new, source compare. Chart `appVersion` changes need the application's release notes as well. Digest-only refreshes need consistent revision and created metadata and `linux/amd64`.
 - **Consumers** of anything removed or renamed: `CiliumNetworkPolicy` selectors and ports, ServiceMonitors, alerts, HTTPRoutes and gateway `SecurityPolicy`s, `dependsOn`, `postRenderers`, service DNS names.
 - **Docs repository PRs:** run `mkdocs build --strict` in a temporary worktree (do not disturb the checkout), check each page ends with a "Last verified" and a "Source of truth" line, that it states current state only, and that nothing private from there is copied into this repository or the reverse.
@@ -80,6 +80,6 @@ Lead with the answer, then evidence.
 
     Squash is the repository's default method. Do not add `--admin` (it bypasses required checks) or `--auto` unless asked. `gh pr merge` fails on a PR that is already closed, so it is safe to re-run, but list the PRs again just before the user merges: a PR that merged meanwhile, or whose base moved, changes the answer.
 
-5. **Gaps:** which checks could not run (flate, crane, cluster, network), stated plainly, and which verdicts depend on them.
+5. **Gaps:** which checks could not run (crane, cluster, network) and where the render was not read, stated plainly, and which verdicts depend on them.
 
 Keep it compact: the table and batches matter most, the notes only where a decision is needed. This repository is public: do not put internal IP plans, firewall details or weaknesses in anything you write to it; the report is for the conversation, not a commit.
