@@ -16,7 +16,7 @@ Silo remembers where you stopped, so you can carry on from another device.
 
 ## Which app should I use?
 
-The website works anywhere, but a dedicated app is nicer on a TV or phone. Silo has its own app, and it also works with Jellyfin apps: when a Jellyfin app asks for a server, enter `https://jellyfin.f9.casa`. That address is Silo's Jellyfin-compatible endpoint.
+The website works anywhere, but a dedicated app is nicer on a TV or phone. **The official Silo TV and mobile app is preferred.** Several third-party Jellyfin clients, such as Wholphin, Swiftfin, Streamyfin and the Jellyfin app, can also connect through Silo's Jellyfin-compatible endpoint. When one of them asks for a server, enter `https://jellyfin.f9.casa`.
 
 ### Signing in on the apps
 
@@ -28,7 +28,7 @@ The apps can't open the F9 sign-in page, so you sign them in from a device where
 
 See [Your account](../getting-started/your-account.md) for more.
 
-### Android TV, Google TV and Fire TV: Wholphin (recommended)
+### Android TV, Google TV and Fire TV: Wholphin
 
 [Wholphin](https://github.com/damontecres/Wholphin) is a modern, fast TV app with a much nicer interface than most TV apps. It works well with a remote and has good subtitle and audio options.
 
