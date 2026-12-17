@@ -24,12 +24,12 @@ A passkey replaces your password. It lives on your phone, laptop or password man
 
 You stay signed in for a while, so you won't be asked every time. If a site asks again after a long gap, that is normal.
 
-## Quick Connect (TV apps, phone apps and Seerr)
+## Signing in on TV apps and phone apps
 
-Some apps can't show a sign-in page: the Jellyfin apps on your TV and phone ([Wholphin](../services/jellyfin.md), Swiftfin, Streamyfin and the official app) and [Seerr](../services/seerr.md). They use **Quick Connect** instead. It lets a device where you are already signed in approve the new one.
+Some apps can't show a sign-in page: the apps on your TV and phone ([Wholphin](../services/silo.md), Swiftfin, Streamyfin and the Silo app). They use a code instead. It lets a device where you are already signed in approve the new one.
 
-1. In the app (or on Seerr's sign-in page), choose **Quick Connect**. It shows a short code.
-2. On a device where you are already signed in to Jellyfin (the website is fine), open the menu in the top corner, choose **Quick Connect** and type the code in.
+1. In the app, choose to sign in with a code. It shows a short code.
+2. On a device where you are already signed in to Silo, choose **Sign in a TV or device** in the Silo app, or open <https://silo.f9.casa/activate> in a browser, and type the code in.
 3. The app signs you in. The code only lasts a few minutes, so do this straight away.
 
 You only need to do this once for each app on each device.

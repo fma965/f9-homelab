@@ -7,7 +7,7 @@ The **Works** column says where each one opens: **Anywhere** means at home or aw
 | Service | Address | What it's for | Works | Sign in with |
 | --- | --- | --- | --- | --- |
 | Home page | <https://f9.casa> | Buttons for everything | Anywhere | F9 login |
-| Jellyfin | <https://jellyfin.f9.casa> | Films and TV | Anywhere | F9 login |
+| Silo | <https://silo.f9.casa> | Films and TV | Anywhere | F9 login |
 | Seerr | <https://requests.f9.casa> | Request films and shows ("Requesting media") | Anywhere | Quick Connect (via Jellyfin) |
 | Music Assistant | <https://music.f9.casa> | Music on the speakers | Anywhere | F9 login (via Home Assistant) |
 | Games Manager | <https://games.f9.casa> | Compare games and find what you can play together | Anywhere | F9 login |
@@ -30,10 +30,10 @@ The **Works** column says where each one opens: **Anywhere** means at home or aw
     Homebox, SABnzbd and qBittorrent only open when you are on the house Wi-Fi or plugged in at home. On mobile data or someone else's Wi-Fi they simply won't load, and that is on purpose. If you need one of them while you are away, ask Scott.
 
 !!! note "F9 login"
-    The **F9 login** is your one account, signed in with a passkey (no password). Jellyfin, Immich, Music Assistant, Home Assistant and the rest all use it, so there are no separate accounts to set up. See [Your account](your-account.md) for how passkeys work.
+    The **F9 login** is your one account, signed in with a passkey (no password). Silo, Immich, Music Assistant, Home Assistant and the rest all use it, so there are no separate accounts to set up. See [Your account](your-account.md) for how passkeys work.
 
-!!! info "Quick Connect"
-    TV and phone apps, and Seerr, can't show a sign-in page. They sign in with **Quick Connect**: the app shows a code and you approve it from a device where you are already signed in. See [Your account](your-account.md#quick-connect-tv-apps-phone-apps-and-seerr).
+!!! info "Signing in a TV or phone app"
+    TV and phone apps can't show a sign-in page. The app shows a code and you approve it from a device where you are already signed in, using **Sign in a TV or device** in Silo or <https://silo.f9.casa/activate>. See [Your account](your-account.md#signing-in-on-tv-apps-and-phone-apps).
 
 !!! warning "The file server is separate"
     Your network folder (the house file server, TrueNAS) has **its own username and password**. It is not linked to the F9 login, and passkeys don't work there. You can set or reset it yourself at [reset.f9.casa](https://reset.f9.casa). See [Your files](../services/files.md#set-or-reset-your-password).

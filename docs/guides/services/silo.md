@@ -1,0 +1,73 @@
+# Movies & TV (Silo)
+
+**Address:** <https://silo.f9.casa>
+
+**Works:** anywhere, at home or away.
+
+Silo is our own streaming service. It plays the films and TV shows stored on the server, on any device.
+
+## Watching
+
+1. Open the site and sign in with your F9 login (your passkey).
+2. Pick a library such as **Movies** or **TV Shows**.
+3. Choose something and press play.
+
+Silo remembers where you stopped, so you can carry on from another device.
+
+## Which app should I use?
+
+The website works anywhere, but a dedicated app is nicer on a TV or phone. **The official Silo TV and mobile app is preferred.** Several third-party Jellyfin clients, such as Wholphin, Swiftfin, Streamyfin and the Jellyfin app, can also connect through Silo's Jellyfin-compatible endpoint. When one of them asks for a server, enter `https://jellyfin.f9.casa`.
+
+### Signing in on the apps
+
+The apps can't open the F9 sign-in page, so you sign them in from a device where you are already signed in:
+
+1. In the app, choose to sign in with a code. It shows a short code.
+2. On a device where you are signed in to Silo, choose **Sign in a TV or device** in the Silo app, or open <https://silo.f9.casa/activate> in a browser, and type the code in.
+3. The app signs in. The code only lasts a few minutes, so do this straight away.
+
+See [Your account](../getting-started/your-account.md) for more.
+
+### Android TV, Google TV and Fire TV: Wholphin
+
+[Wholphin](https://github.com/damontecres/Wholphin) is a modern, fast TV app with a much nicer interface than most TV apps. It works well with a remote and has good subtitle and audio options.
+
+<p class="store-badges">
+<a href="https://play.google.com/store/apps/details?id=com.github.damontecres.wholphin"><img src="../../assets/badges/google-play.png" alt="Get it on Google Play"></a>
+</p>
+
+**Fire TV:** Wholphin is in the Amazon Appstore. You can also install it from the [GitHub releases](https://github.com/damontecres/Wholphin/releases).
+
+!!! note
+    The Amazon Appstore version of Wholphin can't show Seerr requests. Use the GitHub version if you want that.
+
+### iPhone, iPad and Apple TV: Swiftfin
+
+[Swiftfin](https://github.com/jellyfin/Swiftfin) is a Jellyfin-compatible app for iOS and Apple TV.
+
+<p class="store-badges">
+<a href="https://apps.apple.com/app/id1604098728"><img src="../../assets/badges/app-store.svg" alt="Download on the App Store"></a>
+</p>
+
+### Phones (Android and iPhone): Streamyfin
+
+[Streamyfin](https://github.com/streamyfin/streamyfin) is a polished phone app with downloads for offline watching and built-in Seerr requests.
+
+<p class="store-badges">
+<a href="https://apps.apple.com/app/id6593660679"><img src="../../assets/badges/app-store.svg" alt="Download on the App Store"></a>
+<a href="https://play.google.com/store/apps/details?id=com.fredrikburmester.streamyfin"><img src="../../assets/badges/google-play.png" alt="Get it on Google Play"></a>
+</p>
+
+### Anything else
+
+Smart TVs and other devices can use the official Jellyfin app from their app store (it works with Silo), or just open the website in a browser.
+
+## Can't find something?
+
+Request it straight from the Silo app: select your **User icon**, then **Requests**. You can also request it with [Seerr](seerr.md). It usually appears within a few hours.
+
+## Tips
+
+- Use **Continue Watching** on the home screen to resume.
+- During playback, use the subtitle or language button to change them.
+- If playback stutters on Wi-Fi, try lowering the quality.

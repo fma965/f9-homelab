@@ -48,7 +48,7 @@ nav:
       - Your account: getting-started/your-account.md
       - Which site do I use?: getting-started/which-site.md
   - Entertainment:
-      - Movies & TV (Jellyfin): services/jellyfin.md
+      - Movies & TV (Silo): services/silo.md
       - Requesting media (Seerr): services/seerr.md
       - Music: services/music.md
       - Games Manager: services/games-manager.md
