@@ -8,7 +8,6 @@ The **Works** column says where each one opens: **Anywhere** means at home or aw
 | --- | --- | --- | --- | --- |
 | Home page | <https://f9.casa> | Buttons for everything | Anywhere | F9 login |
 | Silo | <https://silo.f9.casa> | Films and TV | Anywhere | F9 login |
-| Seerr | <https://requests.f9.casa> | Request films and shows ("Requesting media") | Anywhere | Quick Connect (via Jellyfin) |
 | Music Assistant | <https://music.f9.casa> | Music on the speakers | Anywhere | F9 login (via Home Assistant) |
 | Games Manager | <https://games.f9.casa> | Compare games and find what you can play together | Anywhere | F9 login |
 | Immich | <https://photos.f9.casa> | Photos and videos | Anywhere | F9 login |

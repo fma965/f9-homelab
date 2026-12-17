@@ -58,9 +58,6 @@ See [Your account](../getting-started/your-account.md) for more.
 
 **Fire TV:** Wholphin is in the Amazon Appstore. You can also install it from the [GitHub releases](https://github.com/damontecres/Wholphin/releases).
 
-!!! note
-    The Amazon Appstore version of Wholphin can't show Seerr requests. Use the GitHub version if you want that.
-
 ### iPhone, iPad and Apple TV: Swiftfin
 
 [Swiftfin](https://github.com/jellyfin/Swiftfin) is a Jellyfin-compatible app for iOS and Apple TV.
@@ -71,7 +68,7 @@ See [Your account](../getting-started/your-account.md) for more.
 
 ### Phones (Android and iPhone): Streamyfin
 
-[Streamyfin](https://github.com/streamyfin/streamyfin) is a polished phone app with downloads for offline watching and built-in Seerr requests.
+[Streamyfin](https://github.com/streamyfin/streamyfin) is a polished phone app with downloads for offline watching.
 
 <p class="store-badges">
 <a href="https://apps.apple.com/app/id6593660679"><img src="../../assets/badges/app-store.svg" alt="Download on the App Store"></a>
@@ -84,7 +81,9 @@ Smart TVs and other devices can use the official Jellyfin app from their app sto
 
 ## Can't find something?
 
-Request it straight from the Silo app: select your **User icon**, then **Requests**. You can also request it with [Seerr](seerr.md). It usually appears within a few hours.
+Request it in Silo itself, on the website at <https://silo.f9.casa> or in the official Silo app: select your **User icon**, then **Requests**. Search for the title and request it, and Silo passes it to the server, which finds and downloads it automatically. It usually appears within a few hours.
+
+Very new or obscure titles can take a while or may not be available. Please search first, so the same thing isn't requested twice.
 
 ## Tips
 

@@ -50,7 +50,6 @@
       matchUpdateTypes: ["minor"],
       matchPackageNames: [
         "/home-operations\\/(prowlarr|radarr|sonarr|lidarr|readarr|sabnzbd|qbittorrent)/",
-        "/seerr/",
         "/gethomepage\\/homepage/",
         "/haveagitgat\\/tdarr/",
         "/music-assistant\\/server/",

@@ -60,15 +60,6 @@ spec:
         - ports:
             - port: "8096"
               protocol: TCP
-    # Seerr reads users and libraries and scans for new media (through jellyfin.default.svc:8096).
-    - fromEndpoints:
-        - matchLabels:
-            io.kubernetes.pod.namespace: default
-            app.kubernetes.io/name: seerr
-      toPorts:
-        - ports:
-            - port: "8096"
-              protocol: TCP
     # The SSO plugin calls id.f9.casa, which resolves to the gateway, so the gateway pods reply from their own
     # listener port to this pod's ephemeral port; the reply is evaluated as new traffic. No port can be listed.
     - fromEndpoints:
