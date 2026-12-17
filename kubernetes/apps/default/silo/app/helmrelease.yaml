@@ -38,6 +38,13 @@ spec:
               HOME: /tmp
               SILO_PLUGIN_CACHE_DIR: /tmp/silo-plugins
               SILO_PUBLIC_URL: https://silo.f9.casa
+              # Mail through the cluster's SMTP relay (no TLS, no login: the relay adds its own).
+              SILO_SMTP_ENABLED: "true"
+              SILO_SMTP_FROM_ADDRESS: silo@f9.casa
+              SILO_SMTP_FROM_NAME: Silo
+              SILO_SMTP_HOST: smtp-relay.network.svc.cluster.local
+              SILO_SMTP_PORT: "25"
+              SILO_SMTP_SECURITY: none
             envFrom: *envFrom
             probes:
               liveness:
@@ -80,6 +87,7 @@ spec:
         egress.cilium.io/dragonfly: "true"
         egress.cilium.io/gateway-external: "true"
         egress.cilium.io/postgres: "true"
+        egress.cilium.io/smtp-relay: "true"
         egress.cilium.io/web: "true"
       resourceClaims:
         - name: gpu
