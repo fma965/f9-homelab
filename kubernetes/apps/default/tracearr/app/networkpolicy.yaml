@@ -20,6 +20,15 @@ spec:
         - ports:
             - port: "3000"
               protocol: TCP
+    # Miru reads the play history through Tracearr's public API (tracearr.default.svc:3000) to import it.
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: default
+            app.kubernetes.io/name: miru
+      toPorts:
+        - ports:
+            - port: "3000"
+              protocol: TCP
     # Replies to the app's own connections to Jellyfin and Seerr, which go through Services. Cilium
     # evaluates the reverse-translated reply as new traffic to this pod and drops it without this rule
     # ("Policy denied DROPPED" in Hubble). The destination is the pod's ephemeral source port, so no
