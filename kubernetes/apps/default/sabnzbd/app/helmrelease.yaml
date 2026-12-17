@@ -28,6 +28,10 @@ spec:
                 sabnzbd.default.svc.cluster,
                 sabnzbd.default.svc.cluster.local,
                 sabnzbd.f9.casa
+              # Envoy sends X-Forwarded-For. With no xff_trusted_hosts, SABnzbd trusts the networks in local_ranges, so
+              # list the pod network (the gateway pod's address changes on every restart) and turn the check on.
+              SABNZBD__LOCAL_RANGES_ENTRIES: 10.42.0.0/16
+              SABNZBD__VERIFY_XFF_HEADER: "1"
               TZ: Europe/London
             envFrom:
               - secretRef:
