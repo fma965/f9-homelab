@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cilium.io/ciliumnetworkpolicy_v2.json
 # Silo (media server, public, own logins and Pocket ID sign-in). Allow-list from the manifests only: not yet checked against Hubble
 # (M15). Probes come from the local node, which Cilium always allows. Egress (M15): DNS, Postgres, Dragonfly,
-# the external gateway (Pocket ID at id.f9.casa)
+# the external gateway (Pocket ID at id.f9.casa), Sonarr, Radarr and Seerr (below)
 # and the public web (80/443) through the profile labels; the media is an NFS mount done by the node, so it
 # needs no rule. Once Hubble shows which hosts Silo and its plugins really call, replace the `web` label with
 # a `toFQDNs` list here.
@@ -34,3 +34,32 @@ spec:
         - matchLabels:
             io.kubernetes.pod.namespace: network
             gateway.envoyproxy.io/owning-gateway-name: envoy-internal
+    # Replies to Silo's own connections to Sonarr, Radarr and Seerr, which go through Services. Cilium evaluates
+    # the reverse-translated reply as new traffic to this pod and drops it without this rule. The destination is
+    # the pod's ephemeral source port, so no port can be listed.
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: default
+            app.kubernetes.io/name: sonarr
+        - matchLabels:
+            io.kubernetes.pod.namespace: default
+            app.kubernetes.io/name: radarr
+        - matchLabels:
+            io.kubernetes.pod.namespace: default
+            app.kubernetes.io/name: seerr
+  egress:
+    # Sonarr, Radarr and Seerr by their Service names (sonarr.default, radarr.default, seerr.default) on port 80.
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: default
+            app.kubernetes.io/name: sonarr
+        - matchLabels:
+            io.kubernetes.pod.namespace: default
+            app.kubernetes.io/name: radarr
+        - matchLabels:
+            io.kubernetes.pod.namespace: default
+            app.kubernetes.io/name: seerr
+      toPorts:
+        - ports:
+            - port: "80"
+              protocol: TCP
