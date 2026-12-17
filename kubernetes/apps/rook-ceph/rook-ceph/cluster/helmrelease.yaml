@@ -10,6 +10,12 @@ spec:
     name: rook-ceph-cluster
   interval: 1h
   timeout: 10m
+  upgrade:
+    # Rook rolls the Ceph daemons after Helm has applied the CephCluster, and a Ceph upgrade (mons, OSDs, CephX key
+    # rotation) takes longer than the timeout. Waiting for it fails the upgrade, and the cluster-wide remediation then
+    # rolls back and sets the Ceph image back, which downgrades the daemons. Flux still checks the CephCluster in the
+    # Kustomization's healthChecks.
+    disableWait: true
   values:
     cephImage:
       # renovate: datasource=docker depName=quay.io/ceph/ceph
