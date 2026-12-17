@@ -60,12 +60,8 @@ spec:
         - ports:
             - port: "8096"
               protocol: TCP
-    # Tracearr polls Jellyfin's API for sessions and users, and Seerr reads users and libraries and scans
-    # for new media (both through jellyfin.default.svc:8096).
+    # Seerr reads users and libraries and scans for new media (through jellyfin.default.svc:8096).
     - fromEndpoints:
-        - matchLabels:
-            io.kubernetes.pod.namespace: default
-            app.kubernetes.io/name: tracearr
         - matchLabels:
             io.kubernetes.pod.namespace: default
             app.kubernetes.io/name: seerr
