@@ -1,0 +1,73 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app silo-meilisearch
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: silo-meilisearch
+  values:
+    controllers:
+      silo-meilisearch:
+        annotations:
+          reloader.stakater.com/auto: "true"
+        containers:
+          app:
+            image:
+              # Silo pins this version in its docker-compose.advanced.yml.
+              repository: docker.io/getmeili/meilisearch
+              tag: v1.54.0@sha256:0bf32debcbfa8ba4e418679025f4935884972171513c92f0584689ff994a61df
+            env:
+              # The default is two thirds of the node's memory, which ignores the container limit.
+              MEILI_MAX_INDEXING_MEMORY: 1GiB
+              MEILI_NO_ANALYTICS: "true"
+              MEILI_ENV: production
+              # Meilisearch will not open an index written by another version. This upgrades it in place at start, so a
+              # version bump needs no manual step. If that fails, empty the volume and Silo rebuilds the index.
+              MEILI_UPGRADE_DB: "true"
+            envFrom:
+              - secretRef:
+                  name: silo-meilisearch-secret
+            probes:
+              liveness: &probe
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /health
+                    port: &port 7700
+              readiness: *probe
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities: { drop: ["ALL"] }
+              readOnlyRootFilesystem: true
+            resources:
+              requests:
+                cpu: 50m
+                memory: 256Mi
+              limits:
+                memory: 2Gi
+    defaultPodOptions:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+    service:
+      app:
+        ports:
+          http:
+            port: *port
+    persistence:
+      data:
+        existingClaim: silo-meilisearch
+        globalMounts:
+          - path: /meili_data
+      tmpfs:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp

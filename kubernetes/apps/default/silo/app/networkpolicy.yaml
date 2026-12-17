@@ -56,6 +56,9 @@ spec:
         - matchLabels:
             io.kubernetes.pod.namespace: default
             app.kubernetes.io/name: seerr
+        - matchLabels:
+            io.kubernetes.pod.namespace: default
+            app.kubernetes.io/name: silo-meilisearch
   egress:
     # Sonarr, Radarr and Seerr by their Service names (sonarr.default, radarr.default, seerr.default) on port 80.
     - toEndpoints:
@@ -71,4 +74,13 @@ spec:
       toPorts:
         - ports:
             - port: "80"
+              protocol: TCP
+    # The search index, silo-meilisearch.default on 7700.
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: default
+            app.kubernetes.io/name: silo-meilisearch
+      toPorts:
+        - ports:
+            - port: "7700"
               protocol: TCP
