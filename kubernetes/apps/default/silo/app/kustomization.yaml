@@ -7,3 +7,11 @@ resources:
   - ./helmrelease.yaml
   - ./networkpolicy.yaml
   - ./ocirepository.yaml
+configMapGenerator:
+  - name: silo-initdb
+    files:
+      - silo.sql=./resources/silo.sql
+generatorOptions:
+  disableNameSuffixHash: true
+  annotations:
+    kustomize.toolkit.fluxcd.io/substitute: disabled

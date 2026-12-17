@@ -34,7 +34,7 @@ spec:
             env:
               TZ: Europe/London
               PORT: &port 8080
-              JF_PORT: &jfPort 8096
+              JF_PORT: &compatPort 8096
               HOME: /tmp
               SILO_PLUGIN_CACHE_DIR: /tmp/silo-plugins
             envFrom: *envFrom
@@ -93,8 +93,8 @@ spec:
         ports:
           http:
             port: *port
-          jellyfin:
-            port: *jfPort
+          compat:
+            port: *compatPort
     route:
       app:
         annotations:
@@ -116,22 +116,29 @@ spec:
                 port: *port
             timeouts:
               backendRequest: 3600s
-      jellyfin:
+      compat:
         annotations:
           gatus.home-operations.com/endpoint: |-
             conditions: ["[STATUS] == any(200,401)"]
             group: media
-        hostnames: ["{{ .Release.Name }}-jf.f9.casa"]
+        hostnames: ["{{ .Release.Name }}-compat.f9.casa"]
         parentRefs:
           - name: envoy-external
             namespace: network
         rules:
           - backendRefs:
               - name: *app
-                port: *jfPort
+                port: *compatPort
             timeouts:
               backendRequest: 3600s
     persistence:
+      initdb:
+        type: configMap
+        name: silo-initdb
+        advancedMounts:
+          silo:
+            init-db:
+              - path: /initdb
       config:
         existingClaim: "{{ .Release.Name }}"
         globalMounts:
