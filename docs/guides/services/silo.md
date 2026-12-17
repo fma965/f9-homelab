@@ -64,7 +64,7 @@ Smart TVs and other devices can use the official Jellyfin app from their app sto
 
 ## Can't find something?
 
-Request it with [Seerr](seerr.md). It usually appears within a few hours.
+Request it straight from the Silo app: select your **User icon**, then **Requests**. You can also request it with [Seerr](seerr.md). It usually appears within a few hours.
 
 ## Tips
 
