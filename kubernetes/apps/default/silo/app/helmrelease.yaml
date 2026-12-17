@@ -123,7 +123,7 @@ spec:
           gatus.home-operations.com/endpoint: |-
             conditions: ["[STATUS] == any(200,401)"]
             group: media
-        hostnames: ["{{ .Release.Name }}-compat.f9.casa"]
+        hostnames: ["jellyfin.f9.casa"]
         parentRefs:
           - name: envoy-external
             namespace: network
