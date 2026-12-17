@@ -7,7 +7,7 @@ You don't need to know anything technical. Pick what you want to do below.
 
 | I want to...                                | Go to                                          |
 | ------------------------------------------- | ---------------------------------------------- |
-| Watch a film or TV show                     | [Jellyfin](services/jellyfin.md)               |
+| Watch a film or TV show                     | [Silo](services/silo.md)                       |
 | Request a film or show that isn't there yet | [Requesting media](services/seerr.md)          |
 | Play music on the speakers                  | [Music](services/music.md)                     |
 | Back up or look at photos and videos        | [Photos (Immich)](services/immich.md)          |

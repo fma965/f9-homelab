@@ -4,7 +4,7 @@
 
 **Works:** anywhere, at home or away.
 
-If a film or TV show isn't in [Jellyfin](jellyfin.md), request it here. Requests go to the server, which finds and downloads it automatically.
+If a film or TV show isn't in [Silo](silo.md), request it here. Requests go to the server, which finds and downloads it automatically.
 
 ## How to request
 
@@ -13,7 +13,7 @@ If a film or TV show isn't in [Jellyfin](jellyfin.md), request it here. Requests
 3. Press **Request**. For a TV show, pick which seasons you want.
 4. Wait. Seerr shows the status (pending, processing, available).
 
-Once it's marked **Available** it shows up in Jellyfin.
+Once it's marked **Available** it shows up in Silo.
 
 !!! tip "Not sure what to watch?"
     Browse **Discover** for popular and upcoming titles, and request straight from there.
