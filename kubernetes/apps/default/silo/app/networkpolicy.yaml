@@ -90,3 +90,10 @@ spec:
         - ports:
             - port: "7700"
               protocol: TCP
+    # The embedding server on the NAS Docker network (llamacpp-embed.docker.internal, 8080) for the recommendations.
+    - toCIDR:
+        - 10.10.68.15/32
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
