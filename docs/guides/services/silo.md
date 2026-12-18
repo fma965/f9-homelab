@@ -54,12 +54,6 @@ Smart TVs and other devices can use an official or third-party Jellyfin app from
 
 ## Can't find something?
 
-Request it in Silo itself, on the website at <https://silo.f9.casa> or in the official Silo app: select your **User icon**, then **Requests**. Search for the title and request it, and Silo passes it to the server, which finds and downloads it automatically. It usually appears within a few hours.
+Request it in Silo itself, on the website at <https://silo.f9.casa/requests> or in the official Silo app: select your **User icon**, then **Requests**. Search for the title and request it, and Silo passes it to the server, which finds and downloads it automatically. It usually appears within a few hours.
 
 Very new or obscure titles can take a while or may not be available. Please search first, so the same thing isn't requested twice.
-
-## Tips
-
-- Use **Continue Watching** on the home screen to resume.
-- During playback, use the subtitle or language button to change them.
-- If playback stutters on Wi-Fi, try lowering the quality.
