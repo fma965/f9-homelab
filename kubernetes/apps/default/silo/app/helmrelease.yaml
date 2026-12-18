@@ -16,14 +16,6 @@ spec:
           postgres: "true"
         annotations:
           reloader.stakater.com/auto: "true"
-        initContainers:
-          init-db:
-            image:
-              repository: ghcr.io/home-operations/postgres-init
-              tag: 18.7.0@sha256:6d4cfa4b8d343eb6fa0de8dd9ec416a2007f346bb631fc8e246e1f39eee6c4aa
-            envFrom: &envFrom
-              - secretRef:
-                  name: silo-secret
         containers:
           app:
             image:
@@ -59,7 +51,9 @@ spec:
               SILO_SMTP_HOST: smtp-relay.network.svc.cluster.local
               SILO_SMTP_PORT: "25"
               SILO_SMTP_SECURITY: none
-            envFrom: *envFrom
+            envFrom:
+              - secretRef:
+                  name: silo-secret
             probes:
               liveness:
                 enabled: true
@@ -156,13 +150,6 @@ spec:
             timeouts:
               backendRequest: 3600s
     persistence:
-      initdb:
-        type: configMap
-        name: silo-initdb
-        advancedMounts:
-          silo:
-            init-db:
-              - path: /initdb
       config:
         existingClaim: "{{ .Release.Name }}"
         globalMounts:
