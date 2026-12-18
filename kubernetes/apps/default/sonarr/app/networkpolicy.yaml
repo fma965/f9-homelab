@@ -1,7 +1,7 @@
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cilium.io/ciliumnetworkpolicy_v2.json
 # Sonarr. Egress only (M15, 15 Oct 2026): it holds the API keys of the download clients and
-# Jellyfin, so it may reach the cluster and the metadata / notification hosts it uses, and nothing
+# Silo, so it may reach the cluster and the metadata / notification hosts it uses, and nothing
 # else. Hosts from deedee-ops' sonarr policy and Sonarr's own docs; "fix as it breaks" applies (a
 # new import list or notification service needs its host added). Ingress is not limited here.
 apiVersion: cilium.io/v2
@@ -13,7 +13,7 @@ spec:
     matchLabels:
       app.kubernetes.io/name: sonarr
   egress:
-    # The other apps in the stack (Postgres, the download clients, Prowlarr, Jellyfin, ...), which
+    # The other apps in the stack (Postgres, the download clients, Prowlarr, Silo, ...), which
     # are Services in the cluster and change as the stack does.
     - toEntities:
         - cluster

@@ -7,13 +7,13 @@ description: Use when deploying a new application to the cluster — scaffolding
 
 Scaffolds `kubernetes/apps/<namespace>/<app>/` with a Flux Kustomization (`ks.yaml`) and an app-template HelmRelease. Every value below comes from current repo conventions; when in doubt, mirror a real neighbouring app instead of inventing structure:
 
-| Reference app                      | Shows                                                                                         |
-| ---------------------------------- | --------------------------------------------------------------------------------------------- |
-| `kubernetes/apps/default/help`     | Stateless app, multiple containers, config from a ConfigMap, public route behind `oidc`       |
-| `kubernetes/apps/default/zipline`  | Postgres (`init-db`), ExternalSecret, NFS media with `zeroscaler`, OIDC login, network policy |
-| `kubernetes/apps/default/jellyfin` | kopiur-backed persistence, GPU component, dependencies                                        |
-| `kubernetes/apps/default/homebox`  | Small app with an ExternalSecret and a network policy                                         |
-| `kubernetes/apps/ai/grafana-mcp`   | MCP server: an ordinary app behind Agent Gateway (route and keys are in `ai/agentgateway`)    |
+| Reference app                     | Shows                                                                                         |
+| --------------------------------- | --------------------------------------------------------------------------------------------- |
+| `kubernetes/apps/default/help`    | Stateless app, multiple containers, config from a ConfigMap, public route behind `oidc`       |
+| `kubernetes/apps/default/zipline` | Postgres (`init-db`), ExternalSecret, NFS media with `zeroscaler`, OIDC login, network policy |
+| `kubernetes/apps/default/silo`    | kopiur-backed persistence, GPU component, dependencies                                        |
+| `kubernetes/apps/default/homebox` | Small app with an ExternalSecret and a network policy                                         |
+| `kubernetes/apps/ai/grafana-mcp`  | MCP server: an ordinary app behind Agent Gateway (route and keys are in `ai/agentgateway`)    |
 
 ## Step 1: Gather details
 
@@ -90,7 +90,7 @@ spec:
             # KOPIUR_CAPACITY: 10Gi
 ```
 
-Other components: `gpu` (Intel GPU claim, see jellyfin) and `alerts` (already applied per namespace). `oidc` creates a Pocket ID `PocketIDOIDCClient` and a `SecurityPolicy` named `${APP}` targeting the route of the same name; use `OIDC_TARGET` if the route is named differently, `OIDC_HOST` if its hostname is not `${APP}.f9.casa` and `OIDC_GROUP` for who may enter. `oidc-claims` after it adds `Remote-User`, `Remote-Email` and `Remote-Name` headers for an app that trusts them. A second route in an app-template HelmRelease renames the first from `<app>` to `<app>-app`, so set `OIDC_TARGET` then.
+Other components: `gpu` (Intel GPU claim, see Silo) and `alerts` (already applied per namespace). `oidc` creates a Pocket ID `PocketIDOIDCClient` and a `SecurityPolicy` named `${APP}` targeting the route of the same name; use `OIDC_TARGET` if the route is named differently, `OIDC_HOST` if its hostname is not `${APP}.f9.casa` and `OIDC_GROUP` for who may enter. `oidc-claims` after it adds `Remote-User`, `Remote-Email` and `Remote-Name` headers for an app that trusts them. A second route in an app-template HelmRelease renames the first from `<app>` to `<app>-app`, so set `OIDC_TARGET` then.
 
 ### app/kustomization.yaml
 

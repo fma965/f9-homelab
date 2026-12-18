@@ -53,7 +53,7 @@ spec:
         - ports:
             - port: "8123"
               protocol: TCP
-    # Home Assistant calls a long and changing list of Services (Postgres, Mosquitto, Jellyfin,
+    # Home Assistant calls a long and changing list of Services (Postgres, Mosquitto, Silo,
     # Paperless, the arr apps, ESPHome, the gateway for OIDC, ...). Their replies come back through
     # the Service and Cilium evaluates them as new traffic to this pod, so they are dropped without a
     # rule ("Policy denied DROPPED" in Hubble). Rather than list every target, allow any pod in the
@@ -78,7 +78,7 @@ spec:
   # the pod send only the VLAN subnets out of them (checked). The profile labels in the HelmRelease add
   # the rest; DNS comes from allow-dns.
   egress:
-    # The integrations in the cluster (Jellyfin, Sonarr, Radarr, qBittorrent, SABnzbd, Paperless, Postgres,
+    # The integrations in the cluster (Silo, Sonarr, Radarr, qBittorrent, SABnzbd, Paperless, Postgres,
     # Mosquitto, Matter, Bambuddy, the gateway for the public names). The NAS (Frigate, Wyoming voice,
     # NUT), the UniFi controller and the public internet are the nas, unifi and internet profiles.
     - toEntities:
