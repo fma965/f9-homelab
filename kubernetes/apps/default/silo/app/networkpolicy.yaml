@@ -33,6 +33,18 @@ spec:
         - ports:
             - port: "8080"
               protocol: TCP
+    # Homepage's widget reads sessions and library counts from Silo's API (8080) and the Jellyfin-compatible
+    # listener (8096). Its replies are covered by Homepage's own ingress rule for the ephemeral port range.
+    - fromEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: default
+            app.kubernetes.io/name: homepage
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+            - port: "8096"
+              protocol: TCP
     # The sign-in plugin calls id.f9.casa (Pocket ID), which resolves to the gateway, so the gateway pods reply
     # from their own listener port to this pod's ephemeral port; the reply is evaluated as new traffic. No port
     # can be listed.
