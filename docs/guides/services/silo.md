@@ -48,45 +48,12 @@ The apps can't open the F9 sign-in page, so you sign them in from a device where
 
 See [Your account](../getting-started/your-account.md) for more.
 
-### Android TV, Google TV and Fire TV: Wholphin
+### Other devices and Jellyfin apps
 
-[Wholphin](https://github.com/damontecres/Wholphin) is a modern, fast TV app with a much nicer interface than most TV apps. It works well with a remote and has good subtitle and audio options.
-
-<p class="store-badges">
-<a href="https://play.google.com/store/apps/details?id=com.github.damontecres.wholphin"><img src="../../assets/badges/google-play.png" alt="Get it on Google Play"></a>
-</p>
-
-**Fire TV:** Wholphin is in the Amazon Appstore. You can also install it from the [GitHub releases](https://github.com/damontecres/Wholphin/releases).
-
-### iPhone, iPad and Apple TV: Swiftfin
-
-[Swiftfin](https://github.com/jellyfin/Swiftfin) is a Jellyfin-compatible app for iOS and Apple TV.
-
-<p class="store-badges">
-<a href="https://apps.apple.com/app/id1604098728"><img src="../../assets/badges/app-store.svg" alt="Download on the App Store"></a>
-</p>
-
-### Phones (Android and iPhone): Streamyfin
-
-[Streamyfin](https://github.com/streamyfin/streamyfin) is a polished phone app with downloads for offline watching.
-
-<p class="store-badges">
-<a href="https://apps.apple.com/app/id6593660679"><img src="../../assets/badges/app-store.svg" alt="Download on the App Store"></a>
-<a href="https://play.google.com/store/apps/details?id=com.fredrikburmester.streamyfin"><img src="../../assets/badges/google-play.png" alt="Get it on Google Play"></a>
-</p>
-
-### Anything else
-
-Smart TVs and other devices can use the official Jellyfin app from their app store (it works with Silo), or just open the website in a browser.
+Smart TVs and other devices can use an official or third-party Jellyfin app from their app store. It works with Silo by using <https://jellyfin.f9.casa> as the server, and you sign in with a code as above. Or just open the website in a browser.
 
 ## Can't find something?
 
-Request it in Silo itself, on the website at <https://silo.f9.casa> or in the official Silo app: select your **User icon**, then **Requests**. Search for the title and request it, and Silo passes it to the server, which finds and downloads it automatically. It usually appears within a few hours.
+Request it in Silo itself, on the website at <https://silo.f9.casa/requests> or in the official Silo app: select your **User icon**, then **Requests**. Search for the title and request it, and Silo passes it to the server, which finds and downloads it automatically. It usually appears within a few hours.
 
 Very new or obscure titles can take a while or may not be available. Please search first, so the same thing isn't requested twice.
-
-## Tips
-
-- Use **Continue Watching** on the home screen to resume.
-- During playback, use the subtitle or language button to change them.
-- If playback stutters on Wi-Fi, try lowering the quality.
