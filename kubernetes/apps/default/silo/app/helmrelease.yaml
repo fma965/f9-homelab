@@ -129,6 +129,8 @@ spec:
           gethomepage.dev/group: Media Service
           gethomepage.dev/name: Silo
           gethomepage.dev/icon: mdi-filmstrip
+          # The route is named silo-app (two routes), so Homepage would look for pods named silo-app.
+          gethomepage.dev/pod-selector: app.kubernetes.io/name=silo
           gethomepage.dev/description: "Stream movies and TV shows"
         hostnames: ["{{ .Release.Name }}.f9.casa"]
         parentRefs:
