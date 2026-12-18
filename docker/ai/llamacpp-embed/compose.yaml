@@ -1,0 +1,45 @@
+services:
+  llamacpp-embed:
+    container_name: llamacpp-embed
+    hostname: llamacpp-embed
+    mac_address: f2:f9:00:00:68:0f
+    networks:
+      nasdocker:
+        ipv4_address: 10.10.68.15
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    environment:
+      TZ: "Europe/London"
+      NVIDIA_DRIVER_CAPABILITIES: "compute,utility"
+      NVIDIA_VISIBLE_DEVICES: "all"
+      # Resolved by Doco-CD from 1Password Connect (see .doco-cd.yaml's
+      # external_secrets) and interpolated in here by Compose itself.
+      LLAMA_API_KEY: ${LLAMA_EMBED_API_KEY}
+    # Same image as llamacpp (Renovate keeps both current).
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda@sha256:bd2da299042a1d169a7ca237a2a87b99473ee18829c44900518c62cdcde19772
+    volumes:
+      # The model sits next to the chat models; put the file there first (see the README).
+      - /mnt/apps/appdata/llamacpp/models:/models:ro
+    # An embeddings-only server for Silo's recommendations (OpenAI-compatible /v1/embeddings, 1024 dimensions).
+    # Batch sizes must cover the longest text sent, or the server rejects it.
+    command: >-
+      -m /models/Qwen3-Embedding-0.6B-Q8_0.gguf
+      --alias qwen3-embedding-0.6b
+      --embeddings
+      --pooling last
+      --host 0.0.0.0
+      --port 8080
+      --ctx-size 8192
+      --batch-size 8192
+      --ubatch-size 8192
+      --n-gpu-layers 999
+
+networks:
+  nasdocker:
+    external: true

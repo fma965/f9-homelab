@@ -19,6 +19,13 @@ webhook_filter: "^refs/heads/main$"
 external_secrets:
   LLAMA_API_KEY: op://kubernetes/llamacpp/API_KEY
 ---
+name: llamacpp-embed
+working_dir: docker/ai/llamacpp-embed
+reference: refs/heads/main
+webhook_filter: "^refs/heads/main$"
+external_secrets:
+  LLAMA_EMBED_API_KEY: op://kubernetes/llamacpp-embed/API_KEY
+---
 name: webtop
 working_dir: docker/management/webtop
 reference: refs/heads/main
