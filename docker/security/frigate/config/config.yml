@@ -101,6 +101,11 @@ go2rtc:
       - rtsp://{FRIGATE_DOORBELL_USER}:{FRIGATE_DOORBELL_PASSWORD}@{FRIGATE_DOORBELL_HOST}:8554/ch1#audio=aac
     doorbell_sub:
       - rtsp://{FRIGATE_DOORBELL_USER}:{FRIGATE_DOORBELL_PASSWORD}@{FRIGATE_DOORBELL_HOST}:8554/ch3
+    # Re-encoded copy of the sub stream for the kitchen tablet's live view. The G410's own
+    # H.264 changes its parameters mid-stream, which the tablet's hardware decoder cannot
+    # follow. Encoded on the AMD iGPU (VAAPI); go2rtc only runs it while someone is watching.
+    doorbell_kiosk:
+      - ffmpeg:doorbell_sub#video=h264#hardware
     front_camera:
       - rtsp://{FRIGATE_REOLINK_USER}:{FRIGATE_REOLINK_PASSWORD}@{FRIGATE_REOLINK_HOST}/Preview_01_main
       # Opus copy of the AAC audio, for WebRTC in the browser
