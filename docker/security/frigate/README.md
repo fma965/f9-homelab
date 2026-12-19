@@ -49,7 +49,8 @@ Retention is set to 30 days for motion-triggered recording (`record.motion.days`
 ### Doorbell (Aqara G410)
 
 - RTSP only works when the G410 is hardwired (12-24V AC/DC) - it's disabled on battery power. Confirm it's powered that way before expecting the stream to come up.
-- No sub stream is exposed for this device (unlike the Reolink NVR channels), so `doorbell` necessarily uses its single main stream for both `detect` and `record` - that's not a config gap, there's nothing else to point at.
+- The G410 has two RTSP channels: `ch1` (2048x1536, `doorbell`, used to record) and `ch3` (640x480, `doorbell_sub`, used to detect).
+- Its H.264 changes parameters mid-stream, which some hardware decoders (the kitchen tablet's Android WebView) cannot follow: live view there fails with `video decoder reinitialization failed`. `doorbell_kiosk` is a VAAPI re-encode of `doorbell_sub` for that tablet; go2rtc only runs the encoder while the stream is being watched.
 - Some G410 units report intermittent RTSP timeouts/drops (Aqara forum reports on this exact model). Frigate auto-restarts a dead ffmpeg process, so brief drops should self-heal; if it's constant, it's worth checking the doorbell's own firmware version.
 
 ### MQTT / Home Assistant
