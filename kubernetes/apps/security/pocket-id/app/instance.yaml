@@ -15,7 +15,7 @@ spec:
       secretKeyRef:
         name: pocket-id-secret
         key: encryption-key
-  image: ghcr.io/pocket-id/pocket-id:v2.19.3-distroless@sha256:6a0045a89b80fa6624c091786e7be132a4dde880ca64727a6b019c056b091982
+  image: ghcr.io/pocket-id/pocket-id:v3.2.0@sha256:991ce5abd0f42214ae9f1d988860bcf86e3bdfec0abd9c6236fcba8e3719cba1
   labels:
     # Login and verification mail goes through the in-cluster SMTP relay.
     egress.cilium.io/smtp-relay: "true"
