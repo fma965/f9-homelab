@@ -8,8 +8,6 @@ kind: PocketIDInstance
 metadata:
   name: pocket-id
 spec:
-  allowedFrameAncestors:
-    - https://home.f9.casa
   analyticsDisabled: true
   appUrl: https://id.f9.casa
   encryptionKey:
@@ -65,3 +63,6 @@ spec:
   userManagement:
     allowUserSignups: disabled
   versionCheckDisabled: true
+  webauthn:
+    allowedFrameAncestors:
+      - https://home.f9.casa
