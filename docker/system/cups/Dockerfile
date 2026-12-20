@@ -1,4 +1,4 @@
-FROM ydkn/cups@sha256:8c605db03bdf30bca60d8c474799669ba2308744f3cf052b05c7af7747ffb289
+FROM ydkn/cups@sha256:d1ece3dc33f1a00c699fac1c19925811f339eea370787f1e0e790e53a5208e73
 
 # Ricoh SP 211 is a GDI printer: it ignores PCL/PostScript and needs Ricoh's own
 # CUPS raster filter. Ricoh doesn't publish a Linux driver for the SP 200 series,
