@@ -10,11 +10,11 @@ spec:
   callbackUrls:
     - https://bambuddy.f9.casa/api/v1/auth/oidc/callback
   clientID: bambuddy
-  description: 3D printer control
   launchUrl: https://bambuddy.f9.casa/
   logo:
     darkLogoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/bambu-lab.webp
     logoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/bambu-lab.webp
   name: Bambuddy
+  notes: 3D printer control
   pkceEnabled: true
   skipConsent: true

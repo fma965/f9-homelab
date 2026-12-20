@@ -13,7 +13,6 @@ spec:
   callbackUrls:
     - https://radarr.f9.casa/signin-oidc
   clientID: radarr
-  description: Movie downloads
   launchUrl: https://radarr.f9.casa/
   logo:
     darkLogoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/radarr.webp
@@ -21,5 +20,6 @@ spec:
   logoutCallbackUrls:
     - https://radarr.f9.casa/signout-callback-oidc
   name: Radarr
+  notes: Movie downloads
   pkceEnabled: true
   skipConsent: true

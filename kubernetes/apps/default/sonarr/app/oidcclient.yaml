@@ -13,7 +13,6 @@ spec:
   callbackUrls:
     - https://sonarr.f9.casa/signin-oidc
   clientID: sonarr
-  description: TV downloads
   launchUrl: https://sonarr.f9.casa/
   logo:
     darkLogoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/sonarr.webp
@@ -21,5 +20,6 @@ spec:
   logoutCallbackUrls:
     - https://sonarr.f9.casa/signout-callback-oidc
   name: Sonarr
+  notes: TV downloads
   pkceEnabled: true
   skipConsent: true

@@ -33,12 +33,12 @@ spec:
   callbackUrls:
     - https://kvm.f9.casa/oauth2/callback
   clientID: nanokvm
-  description: Remote console for the file server
   launchUrl: https://kvm.f9.casa/
   logo:
     darkLogoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/sipeed.webp
     logoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/sipeed.webp
   name: NanoKVM
+  notes: Remote console for the file server
   secret:
     keys:
       clientSecret: client-secret

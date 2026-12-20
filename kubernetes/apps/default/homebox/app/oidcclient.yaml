@@ -14,11 +14,11 @@ spec:
   callbackUrls:
     - https://inventory.f9.casa/api/v1/users/login/oidc/callback
   clientID: homebox
-  description: What we own and where it is
   launchUrl: https://inventory.f9.casa/
   logo:
     darkLogoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/homebox.webp
     logoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/homebox.webp
   name: Homebox
+  notes: What we own and where it is
   pkceEnabled: true
   skipConsent: true

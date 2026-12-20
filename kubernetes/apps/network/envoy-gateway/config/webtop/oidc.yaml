@@ -33,12 +33,12 @@ spec:
   callbackUrls:
     - https://remote.f9.casa/oauth2/callback
   clientID: remote
-  description: Browser desktop on the file server
   launchUrl: https://remote.f9.casa/
   logo:
     darkLogoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/webtop.webp
     logoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/webtop.webp
   name: Webtop
+  notes: Browser desktop on the file server
   secret:
     keys:
       clientSecret: client-secret

@@ -33,12 +33,12 @@ spec:
   callbackUrls:
     - https://pbs.f9.casa/oauth2/callback
   clientID: pbs
-  description: Proxmox Backup Server (admin)
   launchUrl: https://pbs.f9.casa/
   logo:
     darkLogoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/proxmox.webp
     logoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/proxmox.webp
   name: Proxmox Backup Server
+  notes: Proxmox Backup Server (admin)
   secret:
     keys:
       clientSecret: client-secret
