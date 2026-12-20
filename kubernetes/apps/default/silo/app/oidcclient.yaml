@@ -15,10 +15,10 @@ spec:
   callbackUrls:
     - https://silo.f9.casa/api/v2/auth/oauth/5/callback
   clientID: silo
-  description: Films and TV
   launchUrl: https://silo.f9.casa/
   logo:
     darkLogoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/pocket-id.webp
     logoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/pocket-id.webp
   name: Silo
+  notes: Films and TV
   skipConsent: true

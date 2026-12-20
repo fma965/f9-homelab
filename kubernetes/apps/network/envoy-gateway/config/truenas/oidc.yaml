@@ -33,12 +33,12 @@ spec:
   callbackUrls:
     - https://truenas.f9.casa/oauth2/callback
   clientID: truenas
-  description: File server administration
   launchUrl: https://truenas.f9.casa/
   logo:
     darkLogoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/truenas.webp
     logoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/truenas.webp
   name: TrueNAS
+  notes: File server administration
   secret:
     keys:
       clientSecret: client-secret

@@ -5,8 +5,7 @@
 # `client-secret` (the key Envoy Gateway reads). The client id is declared so the SecurityPolicy can name it.
 # Only members of OIDC_GROUP get a token: the default is `admins`; set OIDC_GROUP in the Flux Kustomization to
 # use another group (it must exist in Pocket ID: see kubernetes/apps/security/pocket-id/app/groups.yaml).
-# OIDC_HOST is the route's hostname when it is not ${APP}.f9.casa. OIDC_TITLE and OIDC_DESCRIPTION are the name and
-# one-line description people see in Pocket ID (its apps page and the sign-in screens); the title defaults to ${APP}.
+# OIDC_HOST is the route's hostname when it is not ${APP}.f9.casa. OIDC_TITLE is the name people see in Pocket ID (its apps page and the sign-in screens; it defaults to ${APP}). OIDC_DESCRIPTION becomes the client's notes (operator v1: `spec.description` was renamed `spec.notes`), shown to admins only.
 # OIDC_ICON is the name of an icon in homarr-labs/dashboard-icons (webp, via jsDelivr) that Pocket ID downloads when the
 # operator sets the client's logo URL; OIDC_ICON_DARK is its dark-mode variant (default: the same icon). With neither set the Pocket ID logo is used.
 # OIDC_REAUTH="true" makes Pocket ID ask for a passkey on every login to this client, even with a live Pocket ID session
@@ -23,13 +22,13 @@ spec:
   callbackUrls:
     - https://${OIDC_HOST:=${APP}.f9.casa}/oauth2/callback
   clientID: ${APP}
-  description: ${OIDC_DESCRIPTION:=}
   launchUrl: https://${OIDC_HOST:=${APP}.f9.casa}/
   logo:
     darkLogoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/${OIDC_ICON_DARK:=${OIDC_ICON:=pocket-id}}.webp
     logoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/${OIDC_ICON:=pocket-id}.webp
   logoutCallbackUrls: ${OIDC_LOGOUT_URLS:=[]}
   name: ${OIDC_TITLE:=${APP}}
+  notes: ${OIDC_DESCRIPTION:=}
   requiresReauthentication: ${OIDC_REAUTH:=false}
   secret:
     keys:

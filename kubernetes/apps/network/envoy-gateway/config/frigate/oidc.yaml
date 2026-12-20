@@ -55,12 +55,12 @@ spec:
   callbackUrls:
     - https://frigate.f9.casa/oauth2/callback
   clientID: frigate
-  description: Camera system with admin rights
   launchUrl: https://frigate.f9.casa/
   logo:
     darkLogoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/frigate-light.webp
     logoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/frigate.webp
   name: Frigate
+  notes: Camera system with admin rights
   secret:
     keys:
       clientSecret: client-secret
@@ -122,12 +122,12 @@ spec:
   callbackUrls:
     - https://cctv.f9.casa/oauth2/callback
   clientID: cctv
-  description: Live view and recorded clips
   launchUrl: https://cctv.f9.casa/
   logo:
     darkLogoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/frigate-light.webp
     logoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/frigate.webp
   name: Cameras
+  notes: Live view and recorded clips
   secret:
     keys:
       clientSecret: client-secret

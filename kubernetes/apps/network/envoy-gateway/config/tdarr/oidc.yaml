@@ -33,12 +33,12 @@ spec:
   callbackUrls:
     - https://tdarr.f9.casa/oauth2/callback
   clientID: tdarr
-  description: Media transcoding
   launchUrl: https://tdarr.f9.casa/
   logo:
     darkLogoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/tdarr.webp
     logoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/tdarr.webp
   name: Tdarr
+  notes: Media transcoding
   secret:
     keys:
       clientSecret: client-secret

@@ -11,12 +11,12 @@ spec:
   callbackUrls:
     - https://prometheus.f9.casa/oauth2/callback
   clientID: prometheus
-  description: Metrics and queries
   launchUrl: https://prometheus.f9.casa/
   logo:
     darkLogoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/prometheus.webp
     logoUrl: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/webp/prometheus.webp
   name: Prometheus
+  notes: Metrics and queries
   secret:
     keys:
       clientSecret: client-secret
