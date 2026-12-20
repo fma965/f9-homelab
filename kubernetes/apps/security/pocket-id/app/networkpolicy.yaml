@@ -2,7 +2,8 @@
 # Pocket ID (id.f9.casa). Ingress and egress (M15): only the external gateway (the login page and the OIDC
 # endpoints, 1411) and the operator (its management API) may connect in; the pod may reach the SMTP relay
 # (egress.cilium.io/smtp-relay, from the instance labels), the icon CDN (Pocket ID itself downloads a client's logo
-# from the URL the operator gives it) and DNS, and nothing else (the version check and analytics are off). Written from how the operator and Pocket ID work, not from a capture, as it is new.
+# from the URL the operator gives it), and GitHub release assets for the v2-to-v3 database migration tool. The
+# version check and analytics are off.
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
@@ -29,6 +30,15 @@ spec:
     # sets a client's logo URL. Without this the update fails with `logo_download_failed` after about 12 seconds.
     - toFQDNs:
         - matchName: cdn.jsdelivr.net
+      toPorts:
+        - ports:
+            - port: "443"
+              protocol: TCP
+    # Pocket ID downloads the v2-to-v3 database migration tool from a GitHub release. GitHub redirects the
+    # release URL to release-assets.githubusercontent.com.
+    - toFQDNs:
+        - matchName: github.com
+        - matchName: release-assets.githubusercontent.com
       toPorts:
         - ports:
             - port: "443"
