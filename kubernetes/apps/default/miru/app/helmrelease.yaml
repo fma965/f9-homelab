@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: ghcr.io/hononeko/miru
-              tag: 2.7.0@sha256:ab177161f79c6159df39058508871c6028bd9fd7c1e7a6c6110b6881f9c8ddc8
+              tag: 2.10.0@sha256:b31daf7b0529b52cd72b9818d5960b090046f490781bd858994c232e7319fa9d
             env:
               AUTH_MODE: local
               DB_ENGINE: sqlite
