@@ -28,6 +28,8 @@ You don't need to know anything technical. Pick what you want to do below.
 | Check downloads (limited access, home only) | [SABnzbd](services/sabnzbd.md), [qBittorrent](services/qbittorrent.md) |
 | Use a stream overlay in OBS | [Stream overlays](services/overlays.md) |
 | Check whether something is broken           | [Is something down?](help/status.md)           |
+| Know what to do when the internet or Wi-Fi is down | [Internet or Wi-Fi down](help/internet-down.md) |
+| Move to a new phone                        | [Getting a new phone](getting-started/new-phone.md) |
 
 ## Where does it work?
 
