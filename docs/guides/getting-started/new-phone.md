@@ -1,21 +1,22 @@
 # Getting a new phone
 
-Do these in order, and **keep your old phone until the end**. It's how you prove who you are to the new one.
+Do these in order, and **keep your old phone until the end**. It's the easiest way to set up 1Password on the new one.
 
 !!! warning "Don't wipe the old phone yet"
-    Your F9 login has no password. It uses a passkey that may exist only on your old phone, so wiping that phone first can lock you out.
+    Your F9 login uses a passkey kept in **1Password**. If you wipe the old phone before 1Password works on the new one, you could lock yourself out.
 
 ## Before you wipe the old phone
 
-### 1. Get your F9 login working on the new phone
+### 1. Get 1Password working on the new phone
 
-1. On the new phone, join the house Wi-Fi and open <https://id.f9.casa>.
-2. Try to sign in. Your passkey may have moved across with your Apple or Google account. If it did, you're done with this step.
-3. If not, choose to use a passkey from **another device**. The new phone shows a QR code: scan it with your old phone and confirm.
-4. Once you're in, open your account settings and add a passkey for the new phone.
-5. Check it: sign out, then sign in again using only the new phone.
+1. Install **1Password** on the new phone.
+2. Sign in. The easiest way is to use 1Password on your old phone to set up another device. Without it, you need your account password **and** your Secret Key.
+3. In the new phone's settings, search for **passkeys** or **autofill** and switch 1Password on.
+4. Check it: open <https://id.f9.casa> and sign in using only the new phone. 1Password should offer your passkey.
 
-Stuck? Ask Scott for a one-time link.
+You don't need to make a new passkey. Yours comes across with 1Password.
+
+Stuck? Ask Scott.
 
 ### 2. Make sure your photos are safe
 
@@ -37,8 +38,10 @@ Move your bank apps, authenticator codes and chats too. They aren't part of the 
 
 ## Last of all
 
-Once everything above works, wipe the old phone. Then open <https://id.f9.casa> and remove the old phone's passkey, if it has its own in the list.
+Once everything above works, wipe the old phone. Then remove it from the list of devices in your 1Password account.
+
+Don't delete your passkey: the new phone uses the same one.
 
 ## Lost or stolen phone?
 
-Tell Scott straight away so its access can be removed. Then sign in with your second passkey, or ask for a one-time link. See [Your account](your-account.md#lost-your-phone-or-passkey).
+Tell Scott straight away so its access can be removed. Then sign in to 1Password on another device, and your passkey will be there. If you can't get into 1Password, ask Scott for a one-time link to set up a new passkey.
