@@ -69,6 +69,12 @@ spec:
                     name: home-assistant-oidc-credentials
                     key: client_secret
               TZ: Europe/London
+              # Reads the gateway's speed test results (a REST sensor in /config/configuration.yaml)
+              UNIFI_API_KEY:
+                valueFrom:
+                  secretKeyRef:
+                    name: home-assistant-unifi-secret
+                    key: UNIFI_API_KEY
             envFrom:
               - secretRef:
                   name: home-assistant-secret
