@@ -20,8 +20,7 @@ If only one thing isn't responding and everything else works, try [Troubleshooti
 1. Make sure your phone is on the **house Wi-Fi**.
 2. Open the **Emergency Control** app.
 3. Find the thing you want to control. The buttons are grouped:
-    - **Downstairs Lights:** Lounge Light, Hallway Light, Utility Light.
-    - **Upstairs Lights:** Landing Light, Office Light, Scott's Bedroom Light, Birchmore Room Light.
+    - **Downstairs Lights** and **Upstairs Lights:** one button for each light, named after its room.
     - **Appliances:** Force on Central Heating, Turn off Central Heating, Force on Dishwasher, Force On Washing Machine.
 4. Tap the button once, and wait a couple of seconds.
 
