@@ -60,6 +60,7 @@ nav:
       - Printing: services/printing.md
       - Scanning: services/scanning.md
       - Smart home (Home Assistant): services/home-assistant.md
+      - Using the dashboard: services/dashboard.md
       - If the smart home is down (Emergency Control): services/emergency-control.md
       - Household inventory (Homebox): services/homebox.md
       - Cameras: services/cameras.md

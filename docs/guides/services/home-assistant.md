@@ -6,9 +6,11 @@
 
 Home Assistant is the brain of the house. It connects the lights, heating, cameras, locks, appliances and speakers, which would otherwise each need their own app, and lets them work together.
 
+**Want to know how to use it?** See [Using the dashboard](dashboard.md).
+
 ## What it does in our home
 
-- **Heating and hot water.** Every room has its own thermostat or radiator valve with a weekly schedule. Home Assistant also talks to the boiler, so it can decide when to fire it, and you can give a room a one-hour **boost** when you're cold.
+- **Heating and hot water.** Every room has its own thermostat or radiator valve with a weekly schedule. Home Assistant also talks to the boiler, so it can decide when to fire it, and you can **boost** a room for a while when you're cold.
 - **Lights and plugs.** Control them from your phone, by voice or with wall buttons. Some switch on by themselves, for example with motion in the hallway or bathroom, or when the understairs cupboard door opens.
 - **Cameras and doorbell.** The doorbell and the front, back, side and garage cameras are available in Home Assistant. It notices people, vehicles and animals and can send you a notification.
 - **Doors and garage.** See whether the front door is locked and the garage door is closed.
