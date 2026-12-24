@@ -15,8 +15,8 @@ Use Bambuddy to see the printer's status, queue prints and watch progress. It al
 Bambuddy pretends to be a Bambu printer, so you can send a sliced file from Bambu Studio (or OrcaSlicer) to our printer through it. Set this up once on each computer.
 
 !!! info "Details you'll need"
-    - **Address:** `10.10.30.246` (you must be on the home network or the VPN)
-    - **Access code:** ask Scott. It isn't written here because this documentation is public.
+    - **Address** and **access code:** ask Scott for both. They aren't written here because the text of this guide is public.
+    - You must be on the home network.
 
 ### Step 1: install the certificate (once per computer)
 
@@ -73,7 +73,7 @@ Bambuddy uses its own security certificate, so Bambu Studio has to be told to tr
 
 1. In Bambu Studio open the **Device** tab and choose **Add printer**.
 2. Choose **Add printer by IP** (or **Bind with access code**).
-3. Enter the address `10.10.30.246` and the access code from Scott.
+3. Enter the address and the access code from Scott.
 4. Confirm. The printer should now appear.
 
 If you are on the home Wi-Fi, the printer may also appear in the list by itself. Just select it and enter the access code.
