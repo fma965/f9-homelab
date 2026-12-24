@@ -48,6 +48,15 @@ announce() {
       "unique_id": "scanbutton_scan",
       "state_topic": "scanner/scan",
       "event_types": ["saved", "failed"]
+    },
+    "scan_button": {
+      "p": "binary_sensor",
+      "name": "Scan button",
+      "unique_id": "scanbutton_running",
+      "device_class": "running",
+      "entity_category": "diagnostic",
+      "state_topic": "scanner/running",
+      "expire_after": 180
     }
   }
 }
@@ -61,6 +70,18 @@ JSON
   echo "Could not announce the scanner to Home Assistant (broker unreachable or login refused)"
 }
 
+# Say once a minute that the watcher is running. It is PID 1, so the container and this loop end with it, and
+# Home Assistant marks the entity unavailable after three minutes without a message (expire_after). Not retained,
+# so an old message is never taken for a new one. It says nothing about the scanner, which drops off USB when idle.
+heartbeat() {
+  while true; do
+    mosquitto_pub -h "$MQTT_HOST" -u "${MQTT_USERNAME:-}" -P "${MQTT_PASSWORD:-}" \
+      -t scanner/running -q 1 -m ON >/dev/null 2>&1
+    sleep 60
+  done
+}
+
 announce &
+heartbeat &
 
 exec /opt/brother/scanner/brscan-skey/brscan-skey -f
