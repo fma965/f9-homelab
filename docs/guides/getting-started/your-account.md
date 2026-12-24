@@ -42,9 +42,13 @@ Your network folder on the house file server (TrueNAS, see [Your files](../servi
 - Changing your F9 login never changes the file server password.
 - To set or reset the file server password, use [Reset Password](https://reset.f9.casa) (see [Your files](../services/files.md#set-or-reset-your-password)).
 
+## Changing your phone?
+
+Your passkey comes with you in 1Password. Follow [Getting a new phone](new-phone.md) before you wipe the old one.
+
 ## Lost your phone or passkey?
 
-If you added a second passkey, use that. If not, ask Scott for a new one-time link and set up a fresh passkey.
+If your passkey is in 1Password, sign in to 1Password on another device and it will be there. If you can't, ask Scott for a new one-time link and set up a fresh passkey.
 
 ## Add a shortcut to your phone
 

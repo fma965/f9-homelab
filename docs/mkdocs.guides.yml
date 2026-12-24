@@ -47,6 +47,7 @@ nav:
   - Getting started:
       - Your account: getting-started/your-account.md
       - Which site do I use?: getting-started/which-site.md
+      - Getting a new phone: getting-started/new-phone.md
   - Entertainment:
       - Movies & TV (Silo): services/silo.md
       - Music: services/music.md
@@ -76,5 +77,6 @@ nav:
   - Help:
       - Emergencies: help/emergency.md
       - Is something down?: help/status.md
+      - Internet or Wi-Fi down: help/internet-down.md
       - Troubleshooting: help/troubleshooting.md
   - Technical docs (admins): https://wiki.f9.casa/
