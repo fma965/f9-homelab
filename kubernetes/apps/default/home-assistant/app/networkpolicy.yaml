@@ -83,3 +83,11 @@ spec:
     # NUT), the UniFi controller and the public internet are the nas, unifi and internet profiles.
     - toEntities:
         - cluster
+    # The printer's status (the IPP integration) from CUPS on the NAS. Only Home Assistant needs it, and
+    # the CUPS admin page is on the same port, so it is here and not in the nas profile.
+    - toFQDNs:
+        - matchName: cups.docker.internal
+      toPorts:
+        - ports:
+            - port: "631"
+              protocol: TCP
