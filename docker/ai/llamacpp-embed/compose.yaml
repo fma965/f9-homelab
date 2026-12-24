@@ -7,22 +7,14 @@ services:
       nasdocker:
         ipv4_address: 10.10.68.15
     restart: unless-stopped
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
     environment:
       TZ: "Europe/London"
-      NVIDIA_DRIVER_CAPABILITIES: "compute,utility"
-      NVIDIA_VISIBLE_DEVICES: "all"
       # Resolved by Doco-CD from 1Password Connect (see .doco-cd.yaml's
       # external_secrets) and interpolated in here by Compose itself.
       LLAMA_API_KEY: ${LLAMA_EMBED_API_KEY}
-    # Same image as llamacpp (Renovate keeps both current).
-    image: ghcr.io/ggml-org/llama.cpp:server-cuda@sha256:c6ad467a2ce52c369a72e9f81140c0ebfd725b176f1351dfdb247d8d96d79f47
+    # The CPU build, on purpose: on the GPU this server took about 2 GB, which left too little for Immich's
+    # machine learning next to llamacpp.
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:51eedc876589a6ac3f0d99b62aa37a538250801c3045e9fdf344cd3c3bdd63fe
     volumes:
       # The model sits next to the chat models; put the file there first (see the README).
       - /mnt/apps/appdata/llamacpp/models:/models:ro
@@ -38,7 +30,6 @@ services:
       --ctx-size 8192
       --batch-size 8192
       --ubatch-size 8192
-      --n-gpu-layers 999
 
 networks:
   nasdocker:
