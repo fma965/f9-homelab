@@ -27,13 +27,13 @@ Move your bank apps, authenticator codes and chats too. They aren't part of the 
 
 ## Set up the new phone
 
-- [ ] **Home Assistant:** install the app and sign in. See [Smart home](../services/home-assistant.md#on-your-phone).
-- [ ] **Tell Scott you've changed phone.** Alerts, and the dashboard opening on the room you're in, need setting up again for the new one.
-- [ ] **Immich:** install it, sign in and turn on **Backup**. See [Photos](../services/immich.md#set-up-on-your-phone).
-- [ ] **Emergency Control:** ask Scott to put it on your phone. See [If the smart home is down](../services/emergency-control.md).
-- [ ] **Silo:** install it and sign in with a code. See [Movies & TV](../services/silo.md).
-- [ ] **Printing**, if you use it. See [Printing](../services/printing.md).
-- [ ] **Shortcuts:** add <https://f9.casa> to your home screen. See [Your account](your-account.md#add-a-shortcut-to-your-phone).
+- **Home Assistant:** install the app and sign in. See [Smart home](../services/home-assistant.md#on-your-phone).
+- **Tell Scott you've changed phone.** Alerts, and the dashboard opening on the room you're in, need setting up again for the new one.
+- **Immich:** install it, sign in and turn on **Backup**. See [Photos](../services/immich.md#set-up-on-your-phone).
+- **Emergency Control:** ask Scott to put it on your phone. See [If the smart home is down](../services/emergency-control.md).
+- **Silo:** install it and sign in with a code. See [Movies & TV](../services/silo.md).
+- **Printing**, if you use it. See [Printing](../services/printing.md).
+- **Shortcuts:** add <https://f9.casa> to your home screen. See [Your account](your-account.md#add-a-shortcut-to-your-phone).
 
 ## Last of all
 
