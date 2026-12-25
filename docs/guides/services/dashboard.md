@@ -12,7 +12,7 @@ You can't break anything by looking around, so tap things and see.
 
 - **On a phone**, the rooms are in the bar along the bottom. Tap one to open it.
 - **On a tablet or computer**, the rooms are listed down the left.
-- **More** opens chores, cleaning, timers, media and the smaller rooms.
+- **More** opens chores, cleaning, timers, the guest Wi-Fi code, media and the smaller rooms.
 - If your phone is set up for it, the page opens on the room you're in. Tap another room to look at that one instead.
 
 The buttons along the top are about the whole house:
@@ -99,6 +99,12 @@ Open **Shopping List** from the Home Assistant menu on your phone, or use the ki
 1. Check the right **floor** is chosen. The vacuum can't climb stairs, so it must already be on that floor.
 2. Tap a room, or the whole floor, and confirm.
 3. **Pause** stops it for now. **Dock** sends it back to charge.
+
+## Guest Wi-Fi
+
+**More → Guest Wi-Fi** shows a QR code for visitors. They point their phone's camera at it and tap the message that appears to join. It's on the kitchen tablet too.
+
+Please give visitors this one, not the main Wi-Fi password.
 
 ## If something looks wrong
 
