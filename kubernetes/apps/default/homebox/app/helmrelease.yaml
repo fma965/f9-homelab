@@ -32,11 +32,27 @@ spec:
             envFrom: &envFrom
               - secretRef:
                   name: homebox-secret
-        containers:
-          homebox:
-            image:
+          # Homebox looks for its login provider only in the first seconds after it starts and never again, so if Pocket ID
+          # is still starting (after a node restart), every login fails until Homebox is restarted. Wait for it here.
+          wait-for-pocket-id:
+            image: &image
               repository: ghcr.io/sysadminsmedia/homebox
               tag: 0.27.1@sha256:9d0b64776c694f018c0ca06faf52105a33ca376024f46bb58e6ab0e2b728bb61
+            command:
+              - /bin/sh
+              - -c
+              - |
+                until wget -q -T 5 -O - https://id.f9.casa/.well-known/openid-configuration | grep -q '"issuer"'; do
+                  echo "Waiting for Pocket ID"
+                  sleep 5
+                done
+            securityContext: &securityContext
+              allowPrivilegeEscalation: false
+              capabilities: { drop: ["ALL"] }
+              readOnlyRootFilesystem: true
+        containers:
+          homebox:
+            image: *image
             env:
               HBOX_OPTIONS_CHECK_GITHUB_RELEASE: "false"
               HBOX_DATABASE_DRIVER: postgres
@@ -64,10 +80,7 @@ spec:
               HBOX_OPTIONS_ALLOW_LOCAL_LOGIN: "false"
               TZ: Europe/London
             envFrom: *envFrom
-            securityContext:
-              allowPrivilegeEscalation: false
-              capabilities: { drop: ["ALL"] }
-              readOnlyRootFilesystem: true
+            securityContext: *securityContext
             resources:
               requests:
                 cpu: 10m
