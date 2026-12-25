@@ -18,6 +18,7 @@ You don't need to know anything technical. Pick what you want to do below.
 | Scan something                              | [Scanning](services/scanning.md)               |
 | Control lights, heating and so on           | [Home Assistant](services/home-assistant.md)   |
 | Learn your way around the dashboard         | [Using the dashboard](services/dashboard.md)   |
+| Get a visitor onto the Wi-Fi                | [Guest Wi-Fi](services/dashboard.md#guest-wi-fi) |
 | Control them when Home Assistant is down (home only) | [Emergency Control](services/emergency-control.md) |
 | Find out where we keep something (home only)| [Homebox](services/homebox.md)                 |
 | Look at the cameras                         | [Cameras](services/cameras.md)                 |
