@@ -9,7 +9,7 @@ Fire, or anyone in danger: **get out and call 999.** Do not go back in.
 3. From outside, call the gas emergency line on **0800 111 999**. If anyone feels ill, call **999**.
 4. Only if it is safe, turn off the gas at the meter.
 
-**Gas shut-off valve:** not confirmed yet. Look in the meter box on the front of the house.
+**Gas shut-off valve:** in the gas meter box, outside at the front of the house. Turn the handle a quarter turn, so it sits **across** the pipe. That is off. Don't turn it back on yourself: wait until the gas engineer says it's safe.
 
 ## Water leak
 
