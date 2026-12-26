@@ -14,7 +14,7 @@ services:
       LLAMA_API_KEY: ${LLAMA_EMBED_API_KEY}
     # The CPU build, on purpose: on the GPU this server took about 2 GB, which left too little for Immich's
     # machine learning next to llamacpp.
-    image: ghcr.io/ggml-org/llama.cpp:server@sha256:51eedc876589a6ac3f0d99b62aa37a538250801c3045e9fdf344cd3c3bdd63fe
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:39d531ef01cf30b251ab62fcab590bd8476e8a47f03f371ac6b0830859759365
     volumes:
       # The model sits next to the chat models; put the file there first (see the README).
       - /mnt/apps/appdata/llamacpp/models:/models:ro
