@@ -19,6 +19,7 @@ sonarr:
       type: series
     quality_profiles:
       - trash_id: c4cadd6b35b95f62c3d47a408e53e2f7 # WEB-2160p (Combined)
+        name: 4K
         quality_definition: # Sonarr v5 keeps sizes per profile
           type: series
           qualities:
@@ -37,6 +38,7 @@ sonarr:
         reset_unmatched_scores:
           enabled: true
       - trash_id: 9d142234e45d6143785ac55f5a9e8dc9 # WEB-1080p (Alternative)
+        name: 1080p
         quality_definition: # Sonarr v5 keeps sizes per profile
           type: series
           qualities:
@@ -47,6 +49,41 @@ sonarr:
               max: 70
               preferred: 69
             - name: Bluray-1080p # about 4.5 GB for 45 minutes
+              max: 100
+              preferred: 99
+        reset_unmatched_scores:
+          enabled: true
+        upgrade:
+          allowed: true
+          until_quality: Bluray|WEB-1080p
+        qualities:
+          - name: Bluray|WEB-1080p # one group, so the x265 score decides between them
+            qualities:
+              - Bluray-1080p
+              - WEBRip-1080p
+              - WEBDL-1080p
+          - name: HDTV-1080p
+          - name: WEB 720p
+            qualities:
+              - WEBRip-720p
+              - WEBDL-720p
+          - name: Bluray-720p
+          - name: HDTV-720p
+      - trash_id: 20e0fc959f1f1704bed501f23bdae76f # [Anime] Remux-1080p
+        name: Anime
+        quality_definition:
+          type: anime
+          qualities:
+            - name: WEBDL-1080p
+              max: 70
+              preferred: 69
+            - name: WEBRip-1080p
+              max: 70
+              preferred: 69
+            - name: Bluray-1080p # about 2.4 GB for 24 minutes
+              max: 100
+              preferred: 99
+            - name: Bluray-1080p Remux # rejects most remuxes, which are never x265
               max: 100
               preferred: 99
         reset_unmatched_scores:
@@ -89,6 +126,8 @@ sonarr:
             score: 200
           - trash_id: 9d142234e45d6143785ac55f5a9e8dc9 # WEB-1080p (Alternative)
             score: 2500
+          - trash_id: 20e0fc959f1f1704bed501f23bdae76f # [Anime] Remux-1080p
+            score: 500
 
 radarr:
   movies:
@@ -125,9 +164,11 @@ radarr:
           preferred: 199
     quality_profiles:
       - trash_id: 5128baeb2b081b72126bc8482b2a86a0 # [SQP] SQP-1 (2160p)
+        name: 4K
         reset_unmatched_scores:
           enabled: true
       - trash_id: 0896c29d74de619df168d23b98104b22 # [SQP] SQP-1 (1080p)
+        name: 1080p
         reset_unmatched_scores:
           enabled: true
     custom_formats:
