@@ -28,9 +28,15 @@ sonarr:
             - name: WEBRip-1080p
               max: 70
               preferred: 69
+            - name: WEBDL-2160p # about 9 GB for 45 minutes
+              max: 200
+              preferred: 199
+            - name: WEBRip-2160p
+              max: 200
+              preferred: 199
         reset_unmatched_scores:
           enabled: true
-      - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p
+      - trash_id: 9d142234e45d6143785ac55f5a9e8dc9 # WEB-1080p (Alternative)
         quality_definition: # Sonarr v5 keeps sizes per profile
           type: series
           qualities:
@@ -40,6 +46,9 @@ sonarr:
             - name: WEBRip-1080p
               max: 70
               preferred: 69
+            - name: Bluray-1080p # about 4.5 GB for 45 minutes
+              max: 100
+              preferred: 99
         reset_unmatched_scores:
           enabled: true
     custom_formats:
@@ -49,7 +58,7 @@ sonarr:
         assign_scores_to:
           - trash_id: c4cadd6b35b95f62c3d47a408e53e2f7 # WEB-2160p (Combined)
             score: 100
-          - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p
+          - trash_id: 9d142234e45d6143785ac55f5a9e8dc9 # WEB-1080p (Alternative)
             score: 100
       - # Unwanted
         trash_ids:
@@ -59,7 +68,7 @@ sonarr:
           - 06d66ab109d4d2eddb2794d21526d140 # Retags
         assign_scores_to:
           - trash_id: c4cadd6b35b95f62c3d47a408e53e2f7 # WEB-2160p (Combined)
-          - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p
+          - trash_id: 9d142234e45d6143785ac55f5a9e8dc9 # WEB-1080p (Alternative)
       - # Allow 1080p x265 (the guide blocks it with -10000)
         trash_ids:
           - 9b64dff695c2115facf1b6ea59c9bd07 # x265 (no HDR/DV)
@@ -70,7 +79,7 @@ sonarr:
         trash_ids:
           - 47435ece6b99a0b477caf360e79ba0bb # x265 (HD)
         assign_scores_to:
-          - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p
+          - trash_id: 9d142234e45d6143785ac55f5a9e8dc9 # WEB-1080p (Alternative)
             score: 0
       - # Prefer x265 (at 1080p it must outscore the release group tiers, as few tiered groups use x265)
         trash_ids:
@@ -78,7 +87,7 @@ sonarr:
         assign_scores_to:
           - trash_id: c4cadd6b35b95f62c3d47a408e53e2f7 # WEB-2160p (Combined)
             score: 200
-          - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p
+          - trash_id: 9d142234e45d6143785ac55f5a9e8dc9 # WEB-1080p (Alternative)
             score: 2500
 
 radarr:
@@ -94,7 +103,7 @@ radarr:
         rename: true
         standard: plex-imdb
     quality_definition:
-      type: sqp-uhd
+      type: movie # sqp-uhd has no Bluray-1080p size to cap
       qualities:
         - name: WEBDL-1080p # MB per minute: about 3 GB for 45 minutes, 8 GB for 2 hours
           max: 70
@@ -102,6 +111,18 @@ radarr:
         - name: WEBRip-1080p
           max: 70
           preferred: 69
+        - name: Bluray-1080p # about 12 GB for 2 hours
+          max: 100
+          preferred: 99
+        - name: WEBDL-2160p # about 24 GB for 2 hours
+          max: 200
+          preferred: 199
+        - name: WEBRip-2160p
+          max: 200
+          preferred: 199
+        - name: Bluray-2160p
+          max: 200
+          preferred: 199
     quality_profiles:
       - trash_id: 5128baeb2b081b72126bc8482b2a86a0 # [SQP] SQP-1 (2160p)
         reset_unmatched_scores:
