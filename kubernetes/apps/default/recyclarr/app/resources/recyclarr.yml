@@ -71,6 +71,7 @@ sonarr:
           - name: HDTV-720p
       - trash_id: 20e0fc959f1f1704bed501f23bdae76f # [Anime] Remux-1080p
         name: Anime
+        min_format_score: 2500 # English dubs only: nothing gets here without one of the two dub scores below
         quality_definition:
           type: anime
           qualities:
@@ -128,6 +129,13 @@ sonarr:
             score: 2500
           - trash_id: 20e0fc959f1f1704bed501f23bdae76f # [Anime] Remux-1080p
             score: 500
+      - # Anime needs an English dub, with or without the Japanese audio (the guide blocks dub-only releases)
+        trash_ids:
+          - 418f50b10f1907201b6cfdf881f467b7 # Anime Dual Audio
+          - 9c14d194486c4014d422adc64092d794 # Dubs Only
+        assign_scores_to:
+          - trash_id: 20e0fc959f1f1704bed501f23bdae76f # [Anime] Remux-1080p
+            score: 3000
 
 radarr:
   movies:
