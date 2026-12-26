@@ -21,12 +21,17 @@ sonarr:
       - trash_id: c4cadd6b35b95f62c3d47a408e53e2f7 # WEB-2160p (Combined)
         reset_unmatched_scores:
           enabled: true
+      - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p
+        reset_unmatched_scores:
+          enabled: true
     custom_formats:
       - # FLUX trumps REPACKS
         trash_ids:
           - 5d9fd1b1e06cd8a475462f40214b7df6 # FLUX
         assign_scores_to:
           - trash_id: c4cadd6b35b95f62c3d47a408e53e2f7 # WEB-2160p (Combined)
+            score: 100
+          - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p
             score: 100
       - # Unwanted
         trash_ids:
@@ -36,18 +41,27 @@ sonarr:
           - 06d66ab109d4d2eddb2794d21526d140 # Retags
         assign_scores_to:
           - trash_id: c4cadd6b35b95f62c3d47a408e53e2f7 # WEB-2160p (Combined)
+          - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p
       - # Allow 1080p x265 (the guide blocks it with -10000)
         trash_ids:
           - 9b64dff695c2115facf1b6ea59c9bd07 # x265 (no HDR/DV)
         assign_scores_to:
           - trash_id: c4cadd6b35b95f62c3d47a408e53e2f7 # WEB-2160p (Combined)
             score: 0
-      - # Prefer x265
+      - # Allow x265 in the 1080p profile (same reason)
+        trash_ids:
+          - 47435ece6b99a0b477caf360e79ba0bb # x265 (HD)
+        assign_scores_to:
+          - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p
+            score: 0
+      - # Prefer x265 (at 1080p it must outscore the release group tiers, as few tiered groups use x265)
         trash_ids:
           - c9eafd50846d299b862ca9bb6ea91950 # x265
         assign_scores_to:
           - trash_id: c4cadd6b35b95f62c3d47a408e53e2f7 # WEB-2160p (Combined)
             score: 200
+          - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p
+            score: 2500
 
 radarr:
   movies:
@@ -67,6 +81,9 @@ radarr:
       - trash_id: 5128baeb2b081b72126bc8482b2a86a0 # [SQP] SQP-1 (2160p)
         reset_unmatched_scores:
           enabled: true
+      - trash_id: 0896c29d74de619df168d23b98104b22 # [SQP] SQP-1 (1080p)
+        reset_unmatched_scores:
+          enabled: true
     custom_formats:
       - # Unwanted
         trash_ids:
@@ -79,15 +96,24 @@ radarr:
           - f537cf427b64c38c8e36298f657e4828 # Scene
         assign_scores_to:
           - trash_id: 5128baeb2b081b72126bc8482b2a86a0 # [SQP] SQP-1 (2160p)
+          - trash_id: 0896c29d74de619df168d23b98104b22 # [SQP] SQP-1 (1080p)
       - # Allow 1080p x265 (the guide blocks it with -10000)
         trash_ids:
           - 839bea857ed2c0a8e084f3cbdbd65ecb # x265 (no HDR/DV)
         assign_scores_to:
           - trash_id: 5128baeb2b081b72126bc8482b2a86a0 # [SQP] SQP-1 (2160p)
             score: 0
-      - # Prefer x265
+      - # Allow x265 in the 1080p profile (same reason)
+        trash_ids:
+          - dc98083864ea246d05a42df0d05f81cc # x265 (HD)
+        assign_scores_to:
+          - trash_id: 0896c29d74de619df168d23b98104b22 # [SQP] SQP-1 (1080p)
+            score: 0
+      - # Prefer x265 (at 1080p it must outscore the release group tiers, as few tiered groups use x265)
         trash_ids:
           - 9170d55c319f4fe40da8711ba9d8050d # x265
         assign_scores_to:
           - trash_id: 5128baeb2b081b72126bc8482b2a86a0 # [SQP] SQP-1 (2160p)
             score: 200
+          - trash_id: 0896c29d74de619df168d23b98104b22 # [SQP] SQP-1 (1080p)
+            score: 2500
