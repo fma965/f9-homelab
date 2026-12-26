@@ -17,18 +17,29 @@ sonarr:
       series: plex-imdb
     quality_definition:
       type: series
-      qualities:
-        - name: WEBDL-1080p # MB per minute: about 3 GB for 45 minutes, 8 GB for 2 hours
-          max: 70
-          preferred: 69
-        - name: WEBRip-1080p
-          max: 70
-          preferred: 69
     quality_profiles:
       - trash_id: c4cadd6b35b95f62c3d47a408e53e2f7 # WEB-2160p (Combined)
+        quality_definition: # Sonarr v5 keeps sizes per profile
+          type: series
+          qualities:
+            - name: WEBDL-1080p # MB per minute: about 3 GB for 45 minutes
+              max: 70
+              preferred: 69
+            - name: WEBRip-1080p
+              max: 70
+              preferred: 69
         reset_unmatched_scores:
           enabled: true
       - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p
+        quality_definition: # Sonarr v5 keeps sizes per profile
+          type: series
+          qualities:
+            - name: WEBDL-1080p # MB per minute: about 3 GB for 45 minutes
+              max: 70
+              preferred: 69
+            - name: WEBRip-1080p
+              max: 70
+              preferred: 69
         reset_unmatched_scores:
           enabled: true
     custom_formats:
