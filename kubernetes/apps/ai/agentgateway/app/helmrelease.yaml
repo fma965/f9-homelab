@@ -107,38 +107,31 @@ spec:
                 metadata:
                   client: frigate
                 allowedModels:
-                  - gemma-4-12b-ha
                   - home-llm
               - key: ${HOME_ASSISTANT_API_KEY}
                 metadata:
                   client: home-assistant
                 allowedModels:
-                  - gemma-4-12b-ha
                   - home-llm
               - key: ${OPENWEBUI_API_KEY}
                 metadata:
                   client: openwebui
                 allowedModels:
-                  - gemma-4-12b-ha
                   - home-llm
               - key: ${PAPERLESS_API_KEY}
                 metadata:
                   client: paperless
                 allowedModels:
-                  - gemma-4-12b-ha
                   - home-llm
         models:
           # The llama.cpp server on the NAS (docker/ai/llamacpp, vision enabled). `home-llm` stays the same whichever
-          # model it runs; `gemma-4-12b-ha` is the old name, kept until every client has moved.
+          # model it runs.
           - name: home-llm
             provider: openAI
-            params: &llamacpp
+            params:
               apiKey: ${LLAMA_API_KEY}
               baseUrl: http://llamacpp.docker.internal:8080/v1
               model: home-llm
-          - name: gemma-4-12b-ha
-            provider: openAI
-            params: *llamacpp
       gateways:
         mcp:
           port: 8081

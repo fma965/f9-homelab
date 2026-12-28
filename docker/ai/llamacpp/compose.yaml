@@ -32,7 +32,7 @@ services:
       -m /models/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q6_K.gguf
       --mmproj /models/mmproj-Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-BF16.gguf
       --image-min-tokens 1024
-      --alias home-llm,gemma-4-12b-ha
+      --alias home-llm
       --host 0.0.0.0
       --port 8080
       --ctx-size 131072
