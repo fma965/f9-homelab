@@ -31,7 +31,6 @@ services:
     command: >-
       -m /models/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q6_K.gguf
       --mmproj /models/mmproj-Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-BF16.gguf
-      --image-min-tokens 1024
       --alias home-llm
       --host 0.0.0.0
       --port 8080
