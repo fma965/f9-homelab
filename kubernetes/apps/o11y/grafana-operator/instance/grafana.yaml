@@ -122,3 +122,5 @@ spec:
           storage: 5Gi
       storageClassName: ceph-block
   disableDefaultSecurityContext: All
+  # Without this the operator keeps the version it wrote when the instance was created, and never updates it.
+  version: docker.io/grafana/grafana:13.0.16@sha256:5cf32674cdaa0bea5946ed2cfa4aa99ed7dc14e1665f365d6b45828e1c3d6e29

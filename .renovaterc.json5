@@ -25,6 +25,16 @@
       ],
       datasourceTemplate: "docker",
     },
+    {
+      // The Grafana operator takes its image in the Grafana resource's `spec.version`, which no built-in manager reads.
+      description: "Process the Grafana operator's instance image",
+      customType: "regex",
+      managerFilePatterns: ["/(^|/)grafana\\.ya?ml$/"],
+      matchStrings: [
+        "version:\\s+(?<depName>docker\\.io/grafana/grafana):(?<currentValue>[^@\\s]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?",
+      ],
+      datasourceTemplate: "docker",
+    },
   ],
   lockFileMaintenance: {
     enabled: true,
