@@ -347,7 +347,7 @@ genai:
     roles:
       - descriptions
       - chat
-    model: gemma-4-12b-ha
+    model: home-llm
 face_recognition:
   enabled: true
   device: CPU
