@@ -62,7 +62,7 @@ spec:
               PAPERLESS_AI_ENABLED: "true"
               PAPERLESS_AI_LLM_BACKEND: openai-like
               PAPERLESS_AI_LLM_ENDPOINT: http://agentgateway.ai.svc.cluster.local:8080/v1
-              PAPERLESS_AI_LLM_MODEL: gemma-4-12b-ha
+              PAPERLESS_AI_LLM_MODEL: home-llm
               PAPERLESS_AI_LLM_REQUEST_TIMEOUT: "300"
               # Embeddings for document chat / similar-document search run locally in the pod
               PAPERLESS_AI_LLM_EMBEDDING_BACKEND: huggingface

@@ -32,7 +32,7 @@ services:
       -md /models/mtp-gemma-4-12B-it.gguf
       --mmproj /models/mmproj-Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-BF16.gguf
       --spec-type draft-mtp
-      --alias gemma-4-12b-ha
+      --alias home-llm,gemma-4-12b-ha
       --host 0.0.0.0
       --port 8080
       --ctx-size 131072
