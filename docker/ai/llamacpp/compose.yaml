@@ -27,17 +27,16 @@ services:
     image: ghcr.io/ggml-org/llama.cpp:server-cuda@sha256:10d74142ccd8580406e68b1da47d449abec619627e80fb1cce10fc75734fdc3a
     volumes:
       - /mnt/apps/appdata/llamacpp/models:/models:ro
+    # The slots share --ctx-size: two get 64k tokens each, so a long chat does not hold up the voice assistant.
     command: >-
-      -m /models/Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-Q4_K_M.gguf
-      -md /models/mtp-gemma-4-12B-it.gguf
-      --mmproj /models/mmproj-Gemma4-12B-QAT-Uncensored-HauhauCS-Balanced-BF16.gguf
-      --spec-type draft-mtp
+      -m /models/Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-Q6_K.gguf
+      --mmproj /models/mmproj-Qwen3.5-9B-Uncensored-HauhauCS-Aggressive-BF16.gguf
+      --image-min-tokens 1024
       --alias home-llm,gemma-4-12b-ha
       --host 0.0.0.0
       --port 8080
       --ctx-size 131072
-      --context-shift
-      --parallel 1
+      --parallel 2
       --n-gpu-layers 999
       --flash-attn auto
       --cache-type-k q8_0
