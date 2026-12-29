@@ -30,6 +30,8 @@ kind: Silence
 metadata:
   name: ceph-node-network-packet-drops
 spec:
+  # look at the alert again when this ends, instead of hiding it forever
+  endsAt: "2027-03-31T00:00:00Z"
   matchers:
     - name: alertname
       value: CephNodeNetworkPacketDrops
