@@ -89,6 +89,8 @@ Under **Ring on**, choose this device or the kitchen tablet. Under **Also notify
 
 Open **Shopping List** from the Home Assistant menu on your phone, or use the kitchen tablet.
 
+Finished something? Scan the empty packet in the kitchen and it goes on the list: see [Shopping list & scanner](shopping-list.md).
+
 - On the kitchen tablet, tap a product to add it, or hold it to choose a type. If it isn't there, press **+** and type it.
 - On your phone, tick things off as they go in the basket. It keeps working in a shop with no signal and catches up later.
 
