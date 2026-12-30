@@ -16,6 +16,7 @@ You don't need to know anything technical. Pick what you want to do below.
 | Keep or find my own files (home only)       | [Your files](services/files.md)                |
 | Print something (home only)                 | [Printing](services/printing.md)               |
 | Scan something                              | [Scanning](services/scanning.md)               |
+| Add to the shopping list                    | [Shopping list & scanner](services/shopping-list.md)|
 | Control lights, heating and so on           | [Home Assistant](services/home-assistant.md)   |
 | Learn your way around the dashboard         | [Using the dashboard](services/dashboard.md)   |
 | Get a visitor onto the Wi-Fi                | [Guest Wi-Fi](services/dashboard.md#guest-wi-fi) |

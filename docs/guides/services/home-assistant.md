@@ -18,7 +18,7 @@ Home Assistant is the brain of the house. It connects the lights, heating, camer
 - **3D printer.** Print progress, and a "ready to collect" alert when a print is done.
 - **Energy.** It tracks electricity and gas use and our Octopus tariff, including free-electricity and saving sessions.
 - **Voice.** Talk to the Echo Dot in the lounge or the kitchen screen. The kitchen screen's assistant runs on our own local AI.
-- **Chores and lists.** The shopping list and the chore tracker (ChoreOps) live here too.
+- **Chores and lists.** The [shopping list](shopping-list.md) and the chore tracker (ChoreOps) live here too.
 - **Safety alerts.** Leak sensors, wind alerts and low-battery warnings send notifications to phones.
 - **Bin day.** The waste collection calendar tells you which bins go out.
 
