@@ -12,7 +12,7 @@ spec:
   values:
     nameOverride: agentgateway
     # The full reference, so Renovate tracks it: a tag alone names no image and was left behind when the chart moved.
-    image: cr.agentgateway.dev/agentgateway:v1.8.1@sha256:d6298255637ec9712b02287d7eb097dc419dd2093b0946567714b51838b9b695
+    image: cr.agentgateway.dev/agentgateway:v1.9.0@sha256:0901adf21d6f3826ecefb63724e1501704815eb7e60fd09e9382200624f10673
     mode: readonly
     replicaCount: 1
     # Egress (M15): the `nas` profile reaches the llama.cpp server on the NAS (8080); DNS comes from the cluster-wide policy.
