@@ -1,0 +1,28 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/k8s.cni.cncf.io/networkattachmentdefinition_v1.json
+# The `media` network plus a multicast route, for a pod whose network searches (SSDP) must leave on the Media VLAN.
+# Without the route they leave on the pod network, where no player hears them. Not for a pod on several VLANs.
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: media-multicast
+spec:
+  config: |-
+    {
+      "cniVersion": "0.3.1",
+      "name": "media-multicast",
+      "plugins": [
+        {
+          "type": "macvlan",
+          "master": "bond0.40",
+          "mode": "bridge",
+          "ipam": {
+            "type": "static",
+            "routes": [
+              { "dst": "10.10.40.0/24"},
+              { "dst": "224.0.0.0/4"}
+            ]
+          }
+        }
+      ]
+    }
