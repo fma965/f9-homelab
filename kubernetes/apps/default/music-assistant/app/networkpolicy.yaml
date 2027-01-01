@@ -3,8 +3,8 @@
 # Music Assistant (music server, public through the gateway). This covers its main (cluster)
 # interface only: the Media VLAN side (Multus "media", 10.10.40.241) where the players and Home
 # Assistant also talk to it is not seen by Cilium. Probes come from the local node, which Cilium
-# always allows. Ingress only (M15). Allow-list from the manifests and the Cilium connection table
-# on 15 Oct 2026.
+# always allows (M15). Ingress allow-list from the manifests and the Cilium connection table on
+# 15 Oct 2026. Egress: the profiles labelled on the pod, plus the Agent Gateway below.
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
@@ -77,3 +77,14 @@ spec:
             - port: "32768"
               endPort: 60999
               protocol: UDP
+  egress:
+    # AI features (the OpenAI Compatible plugin): the Agent Gateway. Its replies are covered by the ephemeral port rule above.
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: ai
+            app.kubernetes.io/instance: agentgateway
+            app.kubernetes.io/name: agentgateway
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP

@@ -35,6 +35,9 @@ spec:
             app.kubernetes.io/name: openwebui
         - matchLabels:
             io.kubernetes.pod.namespace: default
+            app.kubernetes.io/name: music-assistant
+        - matchLabels:
+            io.kubernetes.pod.namespace: default
             app.kubernetes.io/name: paperless
       toPorts:
         - ports:

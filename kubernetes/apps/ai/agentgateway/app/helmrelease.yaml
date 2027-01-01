@@ -66,6 +66,11 @@ spec:
           secretKeyRef:
             name: agentgateway-secret
             key: PAPERLESS_API_KEY
+      - name: MUSIC_ASSISTANT_API_KEY
+        valueFrom:
+          secretKeyRef:
+            name: agentgateway-secret
+            key: MUSIC_ASSISTANT_API_KEY
     gateway:
       service:
         type: ClusterIP
@@ -121,6 +126,11 @@ spec:
               - key: ${PAPERLESS_API_KEY}
                 metadata:
                   client: paperless
+                allowedModels:
+                  - home-llm
+              - key: ${MUSIC_ASSISTANT_API_KEY}
+                metadata:
+                  client: music-assistant
                 allowedModels:
                   - home-llm
         models:
