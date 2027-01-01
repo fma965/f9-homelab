@@ -207,6 +207,16 @@ cameras:
           friendly_name: Object Mask 1
           enabled: true
           coordinates: 0.089,1,0.068,0.701,0.072,0.499,0.092,0.288,0.118,0.223,0.2,0.207,0.221,0.624,0.459,0.579,0.469,0.188,0.518,0.18,0.584,0.235,1,0.74,1,0,0,0,0.001,0.996
+      # Object Mask 1's lower edge runs along the caravan's, so the caravan was
+      # sometimes counted as a car. Cars only, so people there are still detected;
+      # it adds to the mask above.
+      filters:
+        car:
+          mask:
+            caravan:
+              friendly_name: Caravan (cars only)
+              enabled: true
+              coordinates: 0.19,0.17,0.465,0.17,0.465,0.68,0.19,0.72
     motion:
       mask:
         motion_mask_1:
