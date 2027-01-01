@@ -18,6 +18,30 @@ spec:
           labels:
             severity: critical
 
+        # Hard drives need a lower limit than the SSDs the 65°C rule above suits. Only spinning drives have a rotation rate,
+        # so this does not depend on device names, which can change at boot.
+        - alert: SmartHardDriveHighTemperature
+          expr: |-
+            smartctl_device_temperature{temperature_type="current"} >= 50
+              and on (instance, device) smartctl_device_rotation_rate > 0
+          for: 1h
+          annotations:
+            summary: >-
+              Hard drive {{ $labels.device }} on {{ $labels.instance }} is at {{ $value }}°C (50°C or more for an hour)
+          labels:
+            severity: warning
+
+        - alert: SmartHardDriveHighTemperature
+          expr: |-
+            smartctl_device_temperature{temperature_type="current"} >= 55
+              and on (instance, device) smartctl_device_rotation_rate > 0
+          for: 5m
+          annotations:
+            summary: >-
+              Hard drive {{ $labels.device }} on {{ $labels.instance }} is at {{ $value }}°C (55°C or more: act now)
+          labels:
+            severity: critical
+
         - alert: SmartDeviceTestFailed
           expr: |-
             smartctl_device_smart_status != 1 or smartctl_device_status != 1
