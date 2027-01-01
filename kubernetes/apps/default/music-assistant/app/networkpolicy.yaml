@@ -1,7 +1,7 @@
 ---
 # yaml-language-server: $schema=https://k8s-schemas.home-operations.com/cilium.io/ciliumnetworkpolicy_v2.json
 # Music Assistant (music server, public through the gateway). This covers its main (cluster)
-# interface only: the Media VLAN side (Multus "media", 10.10.40.241) where the players and Home
+# interface only: the Media VLAN side (Multus "media-multicast", 10.10.40.241) where the players and Home
 # Assistant also talk to it is not seen by Cilium. Probes come from the local node, which Cilium
 # always allows (M15). Ingress allow-list from the manifests and the Cilium connection table on
 # 15 Oct 2026. Egress: the profiles labelled on the pod, plus the Agent Gateway below.

@@ -5,6 +5,7 @@ kind: Kustomization
 resources:
   - iot.yaml
   - not-routed.yaml
+  - media-multicast.yaml
   - media.yaml
   - not.yaml
   - vpn.yaml
