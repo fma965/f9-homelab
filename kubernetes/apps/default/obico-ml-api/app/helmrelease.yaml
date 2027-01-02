@@ -28,7 +28,7 @@ spec:
             # Model weights are baked into the image; gunicorn listens on 3333.
             image:
               repository: ghcr.io/thespaghettidetective/obico-ml-api-cpu
-              tag: 2026.12.28@sha256:5c2583a77b6afb701d0d26927d6e8ef023222463fe0e80545beb834e70861da1
+              tag: 2027.1.2@sha256:91be78c31d10ef1b39cc92145211ecf3aaaa1f2f1bbb325e9f8f8aa77c0e6db2
             env:
               TZ: Europe/London
             envFrom:
